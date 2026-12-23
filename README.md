@@ -13,6 +13,18 @@ claude plugin install bauhaus@bauhaus
 
 Calls are always namespaced, for example `/bauhaus:design`, because a bare name can clash with another package.
 
+## Use it
+
+Say what you want in a sentence or two, to the lead:
+
+```
+/bauhaus:gropius One marketing email for a made-up tea shop. Calm, few words.
+```
+
+The work stops where your answer is needed: at the ideas, at a first look, and at the whole piece. Nothing is drawn before you pick an idea. Add the pictures you like and say what you do not want; what you say is kept as taste notes on your own machine, in `~/.bauhaus/library/`.
+
+The pictures and design files are made with the ArtCraft apps, run without a window, so their `-cli` commands have to be on `PATH`: `figcraft-cli` for layouts and `photocraft-cli` for joined photographs cover an email. Node is needed for the checks. Finished pages go to Figma with `/bauhaus:handoff`.
+
 ## The cast
 
 The cast are real people, now dead, and their names are used as names only. Each role is described by craft. The designers are people of the school; the writer is a writer from outside the school, not only people of the school, and ADR 0002 records why.

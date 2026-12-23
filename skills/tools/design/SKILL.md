@@ -58,6 +58,7 @@ Every job, small or full, shows the owner one small part of the real piece befor
 
 - **It is the `comp` stage of `SIGN-OFF.md`,** and the owner's yes is recorded there.
 - **A no goes back to its cause.** The look is wrong: a new first look. The idea is wrong: back to the writer, before anything is drawn again. After a second no on one stage, the designer says what is weak and asks for what would fix it, such as a picture the owner likes, and does not draw a third guess.
+- **What the owner liked stays as it is.** After a yes, a change they did not ask for is offered in words and not made. If it was agreed and they prefer the old one, the old one comes back.
 - **When the owner is away,** the work goes on, the stage stays unsigned, and the first look heads the hand-over beside the finished piece.
 
 ## The intake

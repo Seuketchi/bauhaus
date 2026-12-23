@@ -23,6 +23,8 @@ Write six lines before any idea. A line nobody can answer is an open question, n
 | have bought before | what is new, or that it is time again | short |
 | are ready, or left a cart | the product, the price, the button | shortest |
 
+**The facts come first.** Before any idea, ask the shop for the plain facts, once, in the same message as the other questions: what it is made of, its size and weight, what comes with it, how long it lasts or keeps, the price with postage, how long it takes to arrive, returns, and anything a buyer could be allergic to. A fact nobody gives is listed as open. For a made-up shop the writer makes them up once and marks them.
+
 Extra costs are the reason shoppers give most for leaving a cart, then slow delivery, then trust with card details (row BM1). Answer postage, time and returns near the price, or list them as open.
 
 ## The voice
@@ -125,6 +127,10 @@ Do this to the finished words, and say in the hand-over what was cut.
 6. **Read twice, rewrite.** A line the reader has to go back over goes, however clever: one that leans on the line before it, on a picture, or on "it", "that" or "back" with nothing named.
 7. **Keep the best line.** Mark the one line a reader would repeat to someone, and check that the cut did not take it. If there is none, go back to the three ideas.
 8. **Every doubt** on the list is answered or named as open.
+
+## Read by somebody else
+
+For a campaign, a flow or a costly product, two or three sessions that wrote none of it each read the words alone, as one kind of buyer: one who owns it, one who has never bought, one with too much mail. Ask what they would press, where they would stop, and which line they had to read twice. They change nothing and do not see each other's notes. It finds unclear lines; it does not predict sales, and the hand-over says so.
 
 ## Agreed in words first
 

@@ -35,7 +35,7 @@ Make three rough ones before any is finished, in greys with the real headline an
 
 ## The first phone screen
 
-Design the phone first, at 375 px wide and about 600 px tall, then the computer. About 57% of the time spent on a web page went to the first screen and 74% to the first two in one study (row SA1).
+Design the phone first, at 375 px wide and about 600 px tall, then the computer. About 57% of the time spent on a web page went to the first screen and 74% to the first two in one study (row NS1).
 
 - It shows whose email it is, the hook, enough of the product to know what is sold, and the button or its top edge.
 - A menu, a wide bar and a tall gap do not push the product below it. On a phone the menu may go.
@@ -98,9 +98,11 @@ Design the phone first, at 375 px wide and about 600 px tall, then the computer.
 - **Light comes from something.** A glow only where a thing shines or burns, strongest beside it and gone within twice its size.
 - **A photograph beside a drawn thing** makes both look false. A place is suggested with ground, light and shadow alone, or shown in a photograph.
 - Show it from a new distance each time: whole, very close, in use.
-- The same picture is not used twice at the same size.
+- **Every part shows something new.** The same thing twice in a row, once sharp and once blurred or once near and once far, reads as a repeat. When a picture earlier on the page already says it, keep the place and its light, and leave the thing out.
 
 ## Long enough to sell
+
+**Long in pictures, short in words.** Length comes from the parts and their pictures, not from text. An email for one product, footer not counted, needs about 60 to 100 words; past that, ask of each line what the picture beside it already says. (Two emails the owner judged on one day: about 75 words was loved, 309 was turned down as too wordy.)
 
 A first look is not the email. After the top come the parts of the writer's table: what it is like to use, the strongest fact, the doubt answered, a voice other than the shop's, and the ending. Each has its own picture made of the same idea, and the opening's picture can come back turned round. A finished email that ends after the mood has skipped the selling.
 
