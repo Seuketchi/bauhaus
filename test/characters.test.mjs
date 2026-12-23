@@ -122,7 +122,7 @@ describe("registration", () => {
   test("plugin.json lists the characters and the tools, and has no version", () => {
     const wanted = ["skills/characters/bayer", "skills/characters/gropius", "skills/tools/design", "skills/tools/brand", "skills/tools/email", "skills/tools/critique"];
     assert.deepEqual(registered.slice(0, wanted.length), wanted);
-    assert.deepEqual(registered.slice(wanted.length), ["skills/characters/breuer", "skills/tools/screens", "skills/tools/handoff", "skills/characters/mies", "skills/tools/massing", "skills/tools/plans", "skills/characters/ogilvy", "skills/tools/concept", "skills/characters/moholy-nagy", "skills/tools/shots", "skills/tools/storyboard", "skills/tools/motion", "skills/characters/peterhans", "skills/tools/develop", "skills/tools/ground"]);
+    assert.deepEqual(registered.slice(wanted.length), ["skills/characters/breuer", "skills/tools/screens", "skills/tools/handoff", "skills/characters/mies", "skills/tools/massing", "skills/tools/plans", "skills/characters/ogilvy", "skills/tools/concept", "skills/characters/moholy-nagy", "skills/tools/shots", "skills/tools/storyboard", "skills/tools/motion", "skills/characters/peterhans", "skills/tools/develop", "skills/tools/ground", "skills/tools/composite"]);
     assert.ok(!registered.some((d) => /ui-ux-pro-max/.test(d)), "the optional lookup is not a skill of this package");
     assert.equal("version" in plugin, false);
     for (const dir of registered) assert.ok(exists(dir, "SKILL.md"), `${dir} has no SKILL.md`);
@@ -135,8 +135,8 @@ describe("registration", () => {
       for (const name of names) assert.match(model, new RegExp(`\\]\\(\\./${name}/SKILL\\.md\\)`), `${name} is not under Model-invoked in skills/${bucket}/README.md`);
     };
     listed("characters", ["bayer", "breuer", "gropius", "mies", "moholy-nagy", "ogilvy", "peterhans"]);
-    listed("tools", ["brand", "concept", "critique", "design", "develop", "email", "ground", "handoff", "massing", "motion", "plans", "screens", "shots", "storyboard"]);
-    const BUCKET_OF = { breuer: "characters", mies: "characters", ogilvy: "characters", "moholy-nagy": "characters", peterhans: "characters", develop: "tools", screens: "tools", handoff: "tools", massing: "tools", plans: "tools", concept: "tools", shots: "tools", storyboard: "tools", motion: "tools" };
+    listed("tools", ["brand", "composite", "concept", "critique", "design", "develop", "email", "ground", "handoff", "massing", "motion", "plans", "screens", "shots", "storyboard"]);
+    const BUCKET_OF = { breuer: "characters", mies: "characters", ogilvy: "characters", "moholy-nagy": "characters", peterhans: "characters", develop: "tools", composite: "tools", screens: "tools", handoff: "tools", massing: "tools", plans: "tools", concept: "tools", shots: "tools", storyboard: "tools", motion: "tools" };
     for (const [name, bucket] of Object.entries(BUCKET_OF)) {
       assert.doesNotMatch(read("skills", bucket, name, "SKILL.md"), /^disable-model-invocation:/m);
       const line = read("skills", bucket, "README.md").split("\n").find((l) => l.includes(`./${name}/SKILL.md`));
@@ -172,11 +172,11 @@ describe("registration", () => {
 const CALLS = {
   ogilvy: ["concept"],
   gropius: ["design", "critique"],
-  bayer: ["design", "brand", "email", "ground", "critique"],
+  bayer: ["design", "brand", "email", "ground", "composite", "critique"],
   breuer: ["design", "screens", "handoff", "critique"],
   mies: ["design", "massing", "plans", "critique"],
   "moholy-nagy": ["design", "shots", "storyboard", "motion", "critique"],
-  peterhans: ["design", "develop", "critique"],
+  peterhans: ["design", "develop", "composite", "critique"],
 };
 const TRIGGERS = {
   design: /no brief file exists/i,
@@ -192,6 +192,7 @@ const TRIGGERS = {
   storyboard: /task is the frames of a film in order, or an animatic/i,
   motion: /task is an animated title, graphic or effect/i,
   develop: /task is a photograph to develop or prepare/i,
+  composite: /picture is to be joined from more than one photograph/i,
   concept: /brief has an `Intake` and no `Idea` yet|piece needs words that no `words\.md` holds/i,
 };
 // BRE2: breuer's critique trigger is a finished screen.
@@ -485,10 +486,11 @@ const REFS = {
   storyboard: "skills/tools/storyboard/REFERENCES.md",
   motion: "skills/tools/motion/REFERENCES.md",
   develop: "skills/tools/develop/REFERENCES.md",
+  composite: "skills/tools/composite/REFERENCES.md",
   concept: "skills/tools/concept/REFERENCES.md",
 };
 // The least number of rows each file holds.
-const ROW_FLOOR = { brand: 4, email: 4, screens: 4, massing: 4, plans: 4, concept: 5, shots: 5, storyboard: 4, motion: 3, develop: 9 };
+const ROW_FLOOR = { brand: 4, email: 4, screens: 4, massing: 4, plans: 4, concept: 5, shots: 5, storyboard: 4, motion: 3, develop: 9, composite: 4 };
 
 describe("REFERENCES.md rows", () => {
   test("a complete row has no problem", () => assert.deepEqual(rowProblems(GOOD_ROW), []));
@@ -592,7 +594,7 @@ describe("screens/REFERENCES.md", () => {
 
 // ---- the job skills ----
 
-const JOBS = ["brand", "email", "critique", "screens", "massing", "plans", "shots", "storyboard", "motion", "develop"];
+const JOBS = ["brand", "email", "critique", "screens", "massing", "plans", "shots", "storyboard", "motion", "develop", "composite"];
 const job = (name) => read("skills/tools", name, "SKILL.md");
 const citedRows = (source) =>
   [...source.matchAll(/\brows? ((?:[A-Z]{1,2}\d+)(?:(?:,\s*|\s+and\s+)[A-Z]{1,2}\d+)*)/g)].flatMap((m) => m[1].split(/,\s*|\s+and\s+/));
@@ -1414,10 +1416,10 @@ describe("peterhans: the character file (PH1)", () => {
     assert.deepEqual([...order].sort((a, b) => a - b), order, "Stance sits after Hard rules and Hand over and before Voice");
   });
 
-  test("calls design, develop and critique, each as a /bauhaus: call, and nothing else", () => {
-    assert.deepEqual([...new Set(named(source))].sort(), ["critique", "design", "develop"]);
+  test("calls design, develop, composite and critique, each as a /bauhaus: call, and nothing else", () => {
+    assert.deepEqual([...new Set(named(source))].sort(), ["composite", "critique", "design", "develop"]);
     assert.deepEqual(unnamespaced(source), []);
-    for (const skill of ["design", "develop", "critique"]) assert.ok(toolDir(skill), `${skill} does not exist`);
+    for (const skill of ["design", "develop", "composite", "critique"]) assert.ok(toolDir(skill), `${skill} does not exist`);
   });
 
   test("When to call: the default is not to call, and each tool has one trigger stated as a fact", () => {
@@ -1878,8 +1880,10 @@ describe("the concept tool", () => {
 describe("concept/REFERENCES.md", () => {
   const rows = referenceRows(read(REFS.concept));
   const find = (re) => rows.filter((r) => re.test(r[1]));
-  test("holds the fourteen opened sources, each with a free link, and no lending-only book", () => {
-    assert.equal(rows.length, 14);
+  test("holds only opened sources, each with a free link, and no lending-only book", () => {
+    assert.equal(rows.length, 27);
+    assert.equal(find(/Nielsen Norman Group/).length, 5, "voice, versions, headlines and labels (W13)");
+    assert.equal(find(/Federal Trade Commission/).length, 2, "the two rows a selling piece rests on (W12)");
     for (const r of rows) {
       assert.equal(r[5], "opened", r[0]);
       assert.match(r[6], /^free \(https:\/\//, r[0]);
@@ -2251,6 +2255,27 @@ describe("a small job starts from a proposal (QS3 to QS5)", () => {
       assert.match(row, /three examples[^.]*proposal|proposal[^.]*three examples/i);
     });
   }
+});
+
+// QS7 and QS8. The owner sees the idea, then one small part, before the rest is made.
+describe("the owner sees a first look before the rest is made (QS7, QS8)", () => {
+  const method = read("skills/tools/design/SKILL.md");
+  test("the method names a first look for each craft, at the comp stage, and says what happens when the owner is away (QS7)", () => {
+    const look = section(method, "The first look");
+    for (const craft of ["Email", "Brand", "App or web screen", "Photograph", "Shots, storyboard, motion", "Space"]) assert.match(look, new RegExp(`^\\| ${craft} \\| \\S`, "m"), craft);
+    assert.match(look, /`comp` stage/);
+    assert.match(look, /owner is away[^\n]*unsigned/i);
+  });
+  for (const name of Object.keys(CRAFTS)) {
+    test(`${name} makes the first look only, and waits for the owner's yes (QS7)`, () => {
+      assert.match(section(read("skills/characters", name, "SKILL.md"), "What the designer does"), /first look only[^\n]*waits for a yes/i);
+    });
+  }
+  test("the writer brings the idea to a small job that has none, and the lead reads the taste notes first (QS8)", () => {
+    assert.match(section(read("skills/characters/ogilvy/SKILL.md"), "What the writer does"), /brings no idea[^\n]*`Idea` part/);
+    assert.match(section(read("skills/characters/gropius/SKILL.md"), "What the lead does"), /taste notes[^\n]*before the first question/i);
+    assert.match(read("skills/tools/design/PROPOSAL.md"), /\*\*Idea\.\*\*[^\n]*six lines/);
+  });
 });
 
 // SO3 to SO5. Sign-off is the owner's alone; a locked file changes only under a change request.

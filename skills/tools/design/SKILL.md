@@ -37,7 +37,28 @@ A small job starts from a one-page proposal, `PROPOSAL.md`, which stands in for 
 - The lead writes the proposal, shows the owner the page and waits for go. When the owner is away, the lead marks it `owner away`, goes on, and puts the proposal at the head of the hand-over.
 - The words the ask gives are used as given. The writer is called only for a line that is missing, and writes that line alone.
 - The designer opens three examples from the craft's row of places to look in `RESEARCH.md`, adds them to the proposal, checks it with `check.mjs proposal`, and builds.
-- The proposal takes the place of `research.md` and `words.md` wherever a job asks for them. Everything else holds: the project's rules, `DESIGN.md`, the bans and the checks.
+- The proposal takes the place of `research.md` and `words.md` wherever a job asks for them, except that the words of a campaign or a flow go in `words.md`. Everything else holds: the project's rules, `DESIGN.md`, the bans and the checks.
+- When the ask brings no idea, the writer adds an `Idea` part to the proposal, at most six lines: the one idea, its tone and why the tone fits. The owner's go on the proposal covers it.
+- When the owner calls a job small and the brand has no `DESIGN.md`, the proposal carries the token plan (below) under `Scope`, with the sizes for a computer and for a phone, and the piece is built from it. Making the brand itself stays a full job.
+- A campaign or a flow of emails for one client counts as a set of one kind, though each email has its own job. It has a plan beside the proposal, and the owner says yes to both together.
+
+## The first look
+
+Every job, small or full, shows the owner one small part of the real piece before the rest is made. It comes after the idea is approved, it is finished to the standard of the whole, and the work stops there until the owner says yes. A wrong look then costs one part and not the piece.
+
+| Craft | The first look |
+| --- | --- |
+| Email | the top part, at both widths |
+| Brand | the mark in one colour, large and at its smallest size |
+| App or web screen | the screen that matters most, in its loaded state |
+| Photograph | one photograph, when there are several; the preview, when there is one |
+| Shots, storyboard, motion | one key frame |
+| Space | one view of the form, or one plan with no notes |
+| Diagram, ground | the piece itself |
+
+- **It is the `comp` stage of `SIGN-OFF.md`,** and the owner's yes is recorded there.
+- **A no goes back to its cause.** The look is wrong: a new first look. The idea is wrong: back to the writer, before anything is drawn again. After a second no on one stage, the designer says what is weak and asks for what would fix it, such as a picture the owner likes, and does not draw a third guess.
+- **When the owner is away,** the work goes on, the stage stays unsigned, and the first look heads the hand-over beside the finished piece.
 
 ## The intake
 
@@ -140,6 +161,7 @@ Run them from this folder with `node check.mjs <command>`.
 | `trends <TRENDS.md> --as-of <date>` | Every entry has its fields, a valid status and a review-by date not past. |
 | `brief <brief.md>` | The brief has all eleven sections, a two-word idea, a story of 3 to 5 beats (or none, with a reason), its tells have reasons, and its reference minimum is allowed. |
 | `proposal <proposal.md>` | The small job's one page: its date and approval line, the sections in order, a deliverable, words from the owner or the writer, three opened examples each with the move taken, a number of rounds, and no more than one page. |
+| `email-set <a.html> <b.html> …` | the emails of one campaign or flow: a locked part missing from one, or one whose markup differs |
 | `approvals <approvals.md>` | Every locked file matches the hash of its latest sign-off unless a change request reopens its stage; the owner's words are quoted; each request's go-ahead fits its round against `Rounds:`. |
 | `hash <file>...` | Prints each file's SHA-256 for a sign-off row. |
 | `library <file>` | A craft file, the taste notes or a project library: dates, examples with a URL kept once and the move taken, a global lesson seen in two projects, a lesson waiting in two projects promoted, taste notes quoted. |

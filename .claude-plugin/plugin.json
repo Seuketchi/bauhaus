@@ -27,6 +27,7 @@
     "./skills/tools/motion",
     "./skills/characters/peterhans",
     "./skills/tools/develop",
-    "./skills/tools/ground"
+    "./skills/tools/ground",
+    "./skills/tools/composite"
   ]
 }

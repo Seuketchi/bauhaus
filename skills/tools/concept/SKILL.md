@@ -54,6 +54,10 @@ Who it is about, then 3 to 5 beats. Each beat is `- Beat n: <what is shown> | ca
 
 A designer may send a line back when it does not fit the picture. Change the line and do not argue the layout.
 
+## When the piece sells
+
+When the job of the piece is a sale (a shop email, a product page, a promotional post), read `SELLING.md` in this folder before the idea, since the idea starts from its reader. It holds the reader, the voice, the three ideas, the story, the offer, the parts, the subject line, the button and the cut. The owner agrees the plan in words before the designer starts. A deadline in the words is real, and a review is a real buyer's (rows SL1 and SL2). With no research file, number the lines of the ask and cite those.
+
 ## The boundary
 
 The words of pieces made here are written here: email copy, a brand's names and taglines when the brief gives no words, the words on a comp, and screen text where the project's l10n rules allow it. Screen strings stay in the project's own l10n shape, and the project's own rules win. Long documents and the PDF build are donna's, and this tool does not touch them.

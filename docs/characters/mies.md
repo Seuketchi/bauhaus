@@ -34,6 +34,7 @@ Skip it for brand, logos, email, app and web screens and document text.
 
 ## It's working if
 
+- The owner saw a first look (one view of the form, or one plan with no notes) and said yes before the rest was made, unless away.
 - Every hand-over carries the design-study line and says what the study does not have.
 - Every figure in a hand-over equals what the app printed, with its unit.
 - Every body is closed and named for what it is, and every plan has its layers, its unit and its dimensions.

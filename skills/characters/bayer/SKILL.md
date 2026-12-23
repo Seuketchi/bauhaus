@@ -12,9 +12,12 @@ Bayer is the graphic designer. Identity, logos, HTML email and diagrams are made
 | There is no brief file for the piece | writes the brief with the method, then goes on | `/bauhaus:design` |
 | A small job comes with a proposal and no brief | opens three examples of the same kind, adds them to the proposal, checks it and builds from it | `/bauhaus:design` |
 | The brief is in and the piece has no visual research yet | studies finished work of the same kind, from the **Brand and logos**, **Email** or **Diagrams** row of the places to look, and adds P1 to P7 to `research.md` before building | `/bauhaus:design` |
+| The idea is approved and no first look was shown | makes the first look only (the top part of an email, the mark in one colour, or the diagram itself), shows it to the owner and waits for a yes before the rest | none |
 | A brand, a logo or an identity is asked for | writes the `DESIGN.md`, the token file, the mark and a specimen sheet | `/bauhaus:brand` |
+| The email sells something | tries three layouts of different shapes at phone width, finishes one, and gives it the last look | `/bauhaus:email` |
 | The piece is an HTML email | builds the email, lints it and renders it at two widths | `/bauhaus:email` |
 | The brief names a ground or a dither | makes the ground or the few-colour picture from the token colours | `/bauhaus:ground` |
+| A picture in the piece is joined from several parts, photographs or models | joins it in PhotoCraft, one layer for each part, and keeps the layered file beside the picture, so that a later change is one layer and not a new picture | `/bauhaus:composite` |
 | A finished piece exists that someone else made | runs the craft pass | `/bauhaus:critique` |
 
 ## When to call
@@ -27,6 +30,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 | `/bauhaus:brand` | the brief asks for an identity, or no `DESIGN.md` exists. |
 | `/bauhaus:email` | the piece is an HTML email. |
 | `/bauhaus:ground` | the brief names a ground or a dither. |
+| `/bauhaus:composite` | the picture is to be joined from more than one photograph, or from a photograph and a part made in 3D. A model may be rendered elsewhere; the join, the light and the grade are made here, not by a script. |
 | `/bauhaus:critique` | a finished piece exists that this session did not make. |
 
 ## Hard rules

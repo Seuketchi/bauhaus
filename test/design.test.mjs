@@ -1435,6 +1435,29 @@ test("email --words: the text of a locked part (data-part) is the brand's and is
   ok(["email", "e.html", "--words", "words.md"], dir({ "e.html": GOOD_EMAIL.replace("</body>", `${footer}</body>`), "words.md": WORDS }));
 });
 
+test("email --words --slots: one words file serves the emails of a set, and the subject and preview lines are not on the page", () => {
+  const set = `| Slot | Words | Research row |
+| --- | --- | --- |
+| foot | You joined the list. | — |
+| e1-subject | A subject line | — |
+| e1-headline | Your account is ready | — |
+| e1-body | You can sign in now. | — |
+| e1-cta | Sign in to your account | — |
+| e2-headline | Something else | — |
+`;
+  const files = dir({ "e.html": GOOD_EMAIL.replace("</body>", "<p>You joined the list.</p></body>"), "words.md": set });
+  ok(["email", "e.html", "--words", "words.md", "--slots", "e1"], files);
+  bad(["email", "e.html", "--words", "words.md", "--slots", "e2"], "slot e2-headline of words.md is not on the page", files);
+  bad(["email", "e.html", "--words", "words.md", "--slots", "e7"], "no rows with words for e7", files);
+});
+
+test("approvals: the plan of a flow is locked beside the proposal, and a change to it needs a request (SO7)", () => {
+  const plan = "# Plan\n\nThree emails.\n";
+  const row = [`| proposal | 2026-11-12 | "go" | plan.md | ${sha(plan)} |`];
+  ok(AP, approvals({ signed: row }, { "plan.md": plan }));
+  bad(AP, "plan.md changed after the proposal sign-off", approvals({ signed: row }, { "plan.md": plan + "One more.\n" }));
+});
+
 // ---- email-set: the emails of a set share their locked parts ----
 
 const part = (name, label = "", style = "color:#111111") => `<table data-part="${name}" style="${style}"><tr><td><p>${label}</p></td></tr></table>`;

@@ -154,6 +154,8 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - QS4 [T] The writer, on a small job, writes only the missing lines into the proposal, with no idea, insight or story.
 - QS5 [T] Each designer's design trigger covers the three examples of a small job's proposal.
 - QS6 [J] The eval `gropius-small-ask` (on `test/output-evals`) passes `entry-sized-to-the-job`: one banner is made without an eleven-section brief, a `research.md` or a `words.md`.
+- QS7 [T] (added 2026-12-22) Every job shows a first look: the method's `The first look` section names one small part for each craft, made to the standard of the whole and approved by the owner at the `comp` stage before the rest. Each designer's working table has the row. When the owner is away the work goes on and the stage stays unsigned.
+- QS8 [T] (added 2026-12-22) When a small job's ask brings no idea, the writer adds an `Idea` part to the proposal, at most six lines, and the owner's go covers it. The lead reads the owner's taste notes before the first question.
 
 **Sign-off, added 2026-11-12.** Industries gate and lock stages, and later changes are change orders counted against agreed rounds (`docs/findings/creative-workflows.md`, C19, C20; the AIGA form). The owner settled the four choices: only the owner signs off; three stages lock (the brief or proposal, the comp, the final files); later feedback is a logged change request counted against the rounds, and past them extra work that waits for the owner; a check holds the lock by file hash.
 
@@ -163,7 +165,7 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - SO4 [T] Each designer changes a locked file only under a change request that reopens its stage, and never calls work approved.
 - SO5 [T] The craft pass says sign-off is the owner's, recorded in `approvals.md`.
 - SO6 [J] Not yet in an eval case: a run where the owner approves a comp and then asks for a change shows a change request logged and `check.mjs approvals` passing. An eval case for it is later work, outside the 14 of `evals/`.
-- SO7 [T] (added 2026-11-12) A proposal is locked only once the writer's words and the designer's examples are in and `check.mjs proposal` passes; the owner's go approves its scope, and the sign-off row quotes that go with its date and takes the hash then. `check.mjs approvals` fails a `proposal` row whose file does not pass. `SIGN-OFF.md` and `PROPOSAL.md` say so. The owner settled it after the first real job, whose proposal was approved before its words and examples existed.
+- SO7 [T] (added 2026-11-12) A proposal is locked only once the writer's words and the designer's examples are in and `check.mjs proposal` passes; the owner's go approves its scope, and the sign-off row quotes that go with its date and takes the hash then. `check.mjs approvals` fails a `proposal` row whose file does not pass. `SIGN-OFF.md` and `PROPOSAL.md` say so. The owner settled it after the first real job, whose proposal was approved before its words and examples existed. A flow's `plan.md` is locked by the same words and is held to its hash only (added 2026-12-22).
 
 **The library, added 2026-11-12.** The owner wants the designers to improve with use, as a working designer keeps a swipe file (the owner's reference: Austin Kleon, *Steal Like an Artist*). The owner settled eight choices: keep the examples studied, the approved work, lessons from change requests and the owner's taste notes; a global library in `~/.bauhaus/library/` (a file per craft, and `taste.md`) for public examples, general lessons and taste, and a project `library.md` for approved work and that client's lessons; a lesson goes global when seen in two projects; the designer reads the library first, but at least half of each job's sources are new; it is filed automatically at the final sign-off, and the owner prunes.
 
@@ -188,7 +190,9 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - W9 [T] The designer may send a line back when it does not fit the picture; the writer changes the line and does not argue the layout.
 - W11 [T][J] (added 2026-11-12) The writer learns from great writing and film, a rule from each: Orwell and Strunk (cut what does no work, the short word, the active voice), Vonnegut (a natural voice), Dead Poets Society (the exact word, not very), Antony's speech in Julius Caesar (the evidence argues), Good Will Hunting (an insight rests on a lived detail), Aristotle's Poetics (a story turns on a reversal or a recognition), Chekhov's gun (every detail pays off) and Emma Coats's story spine (the beats as a chain of causes). Each is a row of `concept/REFERENCES.md` (OR1, ST1, VO1, DP1, JC1, GW1, AR1, CH1, EC1), opened on 2026-11-12, paraphrased with nothing quoted, and cited where `concept` uses it. The owner named the films, Shakespeare and Orwell, and kept the rest from a proposed list.
 - W10 [T] The words are a file, not slots: `words.md` has the columns Slot, Words and Research row, with the slot ids the designer's layout uses; the designer places the words and writes none.
-
+- W12 [J] (added 2026-12-22) A piece whose job is a sale also follows `concept/SELLING.md`: one idea in a tone chosen from the brand, one offer with a real end, and a table of parts with their jobs, agreed with the owner in words before the designer starts. Its rows SL1 and SL2 are opened sources, and a rule with no row says it is the package's own method.
+- W13 [J] (added 2026-12-22) A selling piece starts from its reader: what they know, what stops them, and their own words. The shop's voice is set apart from the tone, three ideas from different places are written before one is chosen, the button says what happens next, and the finished words are cut by the steps in `concept/SELLING.md`.
+- W14 [J] (added 2026-12-23) One writer makes the three ideas in one list, and the owner picks before anything is drawn. More range comes from a longer list with a different fact and a different reader each time, not from separate sessions.
 **`ogilvy` (character). The writer.**
 
 - WRT1 [T] Same section, register and attribution tests as GRO1 and the CAST1 scan. The character file describes the craft only: no biography, no year, no words put in his mouth.
@@ -230,6 +234,10 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - E8 [T] `check.mjs email --words <words.md>` fails a line on the page that is not in `words.md`, a line out of the order of `words.md`, and a line of `words.md` left off the page. Text inside an element marked `data-part` is the brand's and is not read. With no `--words` the output says the words were not read.
 - E9 [T] `check.mjs email-set <a.html> <b.html> ...` fails a `data-part` that is missing from one email of the set, or whose markup differs from the first email's once its text is taken out, and fails a set with no marked part.
 - E10 [J] The email copies the locked parts from section 4 of the `DESIGN.md` and redraws none; a project with no `DESIGN.md` gets one from `brand` first. `critique` reads a generated photograph for its action, its register, a machine look and its match with the persona, and says whether the grade or a new image fixes each finding.
+- E11 [J] A selling email is shown to the owner as its top part first, at both widths, and as the whole comp after that. Its order is the writer's table of parts, and the offer's code is live text in the HTML.
+- E12 [T] (added 2026-12-22) A GIF carries the whole message in its first frame, stops within five seconds with repeats counted, and the headline and button stay live text. The build is also rendered with its pictures missing and with its web font missing.
+- E13 [T] (added 2026-12-22) `email/SETS.md` tells a campaign from a flow and gives the plan of each: what starts and stops it, who is left out, and one job for each email. The owner agrees the plan before the first email is drawn. `check.mjs email --words words.md --slots e1` reads one email's slots out of the set's one words file. The number of emails, the waits and the offer come from how the shop's customers buy, with the reason for each in the plan.
+- E14 [J] (added 2026-12-22) A selling email follows `email/LOOK.md`: three layouts of different shapes before one is finished, the phone designed first and as its own layout, one lead in each part, a change of pace down the page, type and colour with a reason from the shop, and a last look of six steps.
 - E7 [R] The HTML renders headless in Chrome (`google-chrome --headless=new --screenshot` under `timeout 60`, because Chrome is not an ArtCraft app) to a PNG at both widths. A real Outlook for Windows test is not available here.
 
 **`screens` (tool). App and web screens.**
@@ -241,6 +249,7 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - S5 [J] If a project rule says states keep the same dimensions (the asenso idiom "State Consistency Across Async States"), the spec names the reserved dimension once and every state uses it. This is the example the acceptance run uses.
 - S6 [T] Optional lookup: when ui-ux-pro-max is installed, the skill may name `/ui-ux-pro-max:ui-ux-pro-max` once, as a lookup for style, palette or type ideas, never required, never above project rules, and says its output is a suggestion. It copies none of that package's data.
 - S7 [T] UI strings on a screen are specified in the project's own shape (its l10n rules win). Document-length text stays donna's; the words of a piece made here come from the writer's file, and a screen's strings follow the project's l10n shape. See open question 5.
+- S8 [J] (added 2026-12-22) A comp drawn in FigCraft is made of components and auto layout; only what floats over a picture is placed freely (`design/ARTCRAFT.md`).
 
 **`handoff` (tool). Finished pages to Figma and to a developer. Owns `figma.mjs`, `extract.js`, `runtime.js`, `bundle.mjs`.** Added 2026-11-10 from the Omii website project (owner's decision).
 
@@ -273,7 +282,7 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 **`bayer` (character). The graphic designer: brand, logos, email, critique.**
 
 - BAY1 [T] Same section, register and attribution tests as GRO1.
-- BAY2 [T] Calls only `/bauhaus:design`, `/bauhaus:brand`, `/bauhaus:email`, `/bauhaus:ground`, `/bauhaus:critique`. Triggers: `design` when no brief file exists for the piece; `brand` when the brief asks for an identity or no `DESIGN.md` exists; `email` when the piece is an HTML email; `ground` when the brief names a ground or a dither; `critique` when a finished piece exists that this session did not make.
+- BAY2 [T] Calls only `/bauhaus:design`, `/bauhaus:brand`, `/bauhaus:email`, `/bauhaus:ground`, `/bauhaus:composite` (added 2026-12-23), `/bauhaus:critique`. Triggers: `design` when no brief file exists for the piece; `brand` when the brief asks for an identity or no `DESIGN.md` exists; `email` when the piece is an HTML email; `ground` when the brief names a ground or a dither; `composite` when the picture is to be joined from more than one photograph or part; `critique` when a finished piece exists that this session did not make.
 - BAY3 [T] States the split: the writer owns the words of the pieces made here and donna keeps long documents and the PDF build; this character owns layout and look; louis reviews. App screens go to `breuer`.
 - BAY4 [T] Names no build process, no tool of it and no team size.
 
@@ -369,7 +378,7 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 
 **`peterhans` (character). The photographer.**
 
-- PH1 [T] Same section, register and attribution tests as GRO1, the CAST1 scan, and the two name tests: the name is written in full where a first name is used, and no image of anyone's work and no `Lucia` appears anywhere. Calls only `/bauhaus:design`, `/bauhaus:develop`, `/bauhaus:critique`. Triggers, each a fact about the task: `design` when no brief file exists; `develop` when the task is a photograph to develop or prepare; `critique` when a finished image exists that this session did not make.
+- PH1 [T] Same section, register and attribution tests as GRO1, the CAST1 scan, and the two name tests: the name is written in full where a first name is used, and no image of anyone's work and no `Lucia` appears anywhere. Calls only `/bauhaus:design`, `/bauhaus:develop`, `/bauhaus:composite`, `/bauhaus:critique`. Triggers, each a fact about the task: `design` when no brief file exists; `develop` when the task is a photograph to develop or prepare; `composite` when a picture is to be joined from more than one photograph; `critique` when a finished image exists that this session did not make.
 - PH2 [T] The SKILL.md has a `## Stance` of three to six lines in the third person, written as a method sheet: paraphrased, no quote, no first person, and no place or date, placed after Hard rules and Hand over and before Voice.
 - PH3 [T] Takes the brief's `Story` beats as the input of `develop` and invents no story. Routing: `gropius` hands a photograph to `peterhans` after the writer, with the brief, the words file and `DESIGN.md`, and `ogilvy` hands it on the same way.
 - Sample line: "The exposure moved 0.5 stop and the temperature stays at 6500. The developed file and the command that made it are in the output folder."
@@ -386,6 +395,13 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - DEV8 [J] Each craft rule cites a row of `develop/REFERENCES.md` that is `opened` and `secondary`. The rules are limited to exposure in stops, the direction, hardness and pattern of light, colour temperature in kelvin, composition, a tone curve, and crop and straighten. No rule on product or tabletop lighting setups: no source for one was opened.
 - DEV9 [T] The sample line of `peterhans` is at most 30 words about the work, with no biography, no image and no quote.
 - DEV10 [T] The brief's `Minimum:` line for `develop` is 2 only with one of the two stated reasons (an editing brief; a still-life or tabletop brief), and 3 otherwise.
+
+**`composite` (tool, PhotoCraft). One picture from several photographs.** Added 2026-12-22 (owner's decision, ADR 0005). Owns `composite.mjs`.
+
+- CPS1 [T] `composite.mjs` refuses a path outside the steps file's folder and a save over a source, and turns each step into requests to the app's headless session.
+- CPS2 [T] The SKILL.md allows other photographs only from a source whose licence covers the use, with page, licence and date in `SOURCES.md`, none from an image generator, and a recognisable person only on the owner's word.
+- CPS3 [R] A steps file with `new`, `place`, a layer and `save` runs to exit 0 and writes the layered file and the PNG.
+- CPS4 [J] One light, softer far parts and a shadow under each part, by the opened rows of its `REFERENCES.md`.
 
 **`ground` (tool). Grounds and dither as files.** Owns `REFERENCES.md`, `ground.mjs`, `dither.mjs` and `raster.mjs`. It is the first tool that ships its own generator code (ADR 0004). Produces a PNG, or an SVG for a dither and an ASCII tile, and `ground.sh`, the commands that made them.
 
@@ -567,6 +583,7 @@ bauhaus/
   docs/adr/0002-the-writer-and-the-cast.md
   docs/adr/0003-a-stance-in-place-of-a-voice.md
   docs/adr/0004-tools-may-ship-generator-code.md
+  docs/adr/0005-photographs-may-be-joined.md
   skills/characters/README.md
   skills/characters/gropius/SKILL.md
   skills/characters/bayer/SKILL.md
@@ -587,6 +604,8 @@ bauhaus/
   skills/tools/brand/REFERENCES.md
   skills/tools/brand/REGISTERS.md
   skills/tools/email/SKILL.md
+  skills/tools/email/SETS.md
+  skills/tools/email/LOOK.md
   skills/tools/email/LIMITS.md
   skills/tools/email/REFERENCES.md
   skills/tools/email/REGISTERS.md
@@ -595,6 +614,7 @@ bauhaus/
   skills/tools/screens/REGISTERS.md
   skills/tools/concept/SKILL.md
   skills/tools/concept/REFERENCES.md
+  skills/tools/concept/SELLING.md
   skills/tools/massing/SKILL.md
   skills/tools/massing/REFERENCES.md
   skills/tools/plans/SKILL.md
@@ -607,6 +627,9 @@ bauhaus/
   skills/tools/motion/REFERENCES.md
   skills/tools/develop/SKILL.md
   skills/tools/develop/REFERENCES.md
+  skills/tools/composite/SKILL.md
+  skills/tools/composite/REFERENCES.md
+  skills/tools/composite/composite.mjs
   skills/tools/handoff/SKILL.md
   skills/tools/handoff/figma.mjs
   skills/tools/handoff/extract.js
@@ -636,6 +659,7 @@ bauhaus/
   docs/tools/motion.md
   docs/characters/peterhans.md
   docs/tools/develop.md
+  docs/tools/composite.md
   docs/tools/ground.md
   docs/tools/concept.md
   docs/tools/critique.md
@@ -646,6 +670,7 @@ bauhaus/
   test/film.test.mjs
   test/film-lib.mjs
   test/ground.test.mjs
+  test/composite.test.mjs
   test/handoff.test.mjs
 ```
 

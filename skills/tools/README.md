@@ -9,6 +9,7 @@ None yet.
 ## Model-invoked
 
 - **[brand](./brand/SKILL.md)**: Brand identity: colour, type and a mark, written as a `DESIGN.md` and a token file that pass the checks.
+- **[composite](./composite/SKILL.md)**: One picture joined from several photographs in PhotoCraft: cut-outs, light and shadows in named layers, with the steps that made it and the source of every photograph.
 - **[concept](./concept/SKILL.md)**: The idea, the insight, the story and the words of one piece, from the brief's intake and the research, with a words file for the designer.
 - **[critique](./critique/SKILL.md)**: The craft pass on a finished piece: the numbers first, then a render, then a ranked list of findings.
 - **[design](./design/SKILL.md)**: The design method: the banned defaults, a plan checked against the brief, the project's rules first, and the checks for colour, tokens, trends and briefs.

@@ -6,21 +6,31 @@ SolidCraft is an independent app (its package says so) that the owner uses along
 
 ## Rules
 
-- Run only the `-cli` binaries: `figcraft-cli`, `vectorcraft-cli`, `pdfcraft-cli`, `solidcraft-cli`, `cadcraft-cli` and `lightcraft-cli`.
-- Never start `figcraft`, `vectorcraft`, `pdfcraft`, `solidcraft`, `cadcraft`, `filmcraft`, `effectcraft` or `lightcraft` (the names without `-cli`): they open a window and block the session.
+- Run only the `-cli` binaries: `figcraft-cli`, `vectorcraft-cli`, `pdfcraft-cli`, `solidcraft-cli`, `cadcraft-cli`, `lightcraft-cli` and `photocraft-cli`.
+- Never start `figcraft`, `vectorcraft`, `pdfcraft`, `solidcraft`, `cadcraft`, `filmcraft`, `effectcraft`, `lightcraft` or `photocraft` (the names without `-cli`): they open a window and block the session.
 - Never call `artcraft-launcher`, not even with `--help`. It updated the launcher from 0.6.1 to 0.14.1 when it was called once, and it installs apps.
 - Wrap every call in `timeout 20` for checks, and in a longer bound for a real build.
 - Write only to the project's output directory, `/tmp` or the scratch directory.
 - Every `figcraft-cli` call takes both roots: `--automation-read-root <dir> --automation-write-root <dir>`.
-- Add `--no-system-fonts` to every `figcraft-cli` call that renders, so a render matches on every machine.
+- Add `--no-system-fonts` to every `figcraft-cli` call that renders, so a render matches on every machine. The one exception is a brand font that is installed and not built into FigCraft: with the flag another font takes its place and nothing says so. Leave the flag out, look at the letters in the render, and name the font in the hand-over.
 - `vectorcraft-cli run` takes no root flags: it answers `unknown run option` and exits 1. Give every step an absolute output path under the output directory, and save the step command beside the file so the SVG can be made again.
 - `pdfcraft-cli info`, `check`, `audit` and `render` take no root flag. `pdfcraft-cli run` takes `--root`, and its tool `doc_open` takes `path`: use the schemas that `pdfcraft-cli tools` prints.
 - `solidcraft-cli`, `cadcraft-cli`, and the apps that follow them, have no root flag on `run`, `exec`, `render`, `set`, `convert` or `snapshot`. The root and path flags in their `--help` are on `mcp` only (`solidcraft-cli mcp --allow-path`, `effectcraft-cli mcp --automation-*-root`), and MCP is not used. Confinement is by four things: every output path is absolute and under the output directory; the settings and data directories are set inside it (`CADCRAFT_CONFIG_DIR`, filmcraft's `--data-dir`, and `XDG_DATA_HOME`, `XDG_CONFIG_HOME` and `XDG_CACHE_HOME`); the saved command sits beside each artifact; and a scan test reads the saved command and every `path`, `file` or `out` value inside a script's JSON, and fails any that is relative or outside the output directory. A `path` can hide in the script, where the command line does not show it.
 - Never `effectcraft-cli script` or `--eval` (they run JavaScript), never `mcp`, `--connect` or `--bridge` (they drive a running window), never `solidcraft-cli fuzz` or `bench-*`, and never `lightcraft-cli denoise-serve`, `snapshot` or `merge` (`merge` writes next to its input), and never `format=original` on an export (it writes a copy and an XMP sidecar).
 - Side files are expected and listed: `.<name>.ecproj.lock` beside an opened EffectCraft project, `catalog.*` and `view.json` in a LightCraft library and its shader cache under `XDG_CACHE_HOME`, FilmCraft's `.fcproj` on `--save-as`. A job's output directory holds them, and the hand-over lists any source file it did not write into.
 - `lightcraft-cli` has no root flag on `run` or `render`. Its `render` takes an input, which is only read, and `-o`, and its `app.export` takes `path`, `longEdge` and the other options; every output path is absolute and under the output directory, and the library is a folder inside it, so the owner's own library is never opened. `render` with no `--size` and `app.export` with no `longEdge` write at the app's own size, so a job always states one. The app refuses an unknown control but clamps an out-of-range value without an error, so a job checks every value against the `min` and `max` of `develop.controls` before the run (run 26).
+- `photocraft-cli serve` keeps one headless session on standard input and output, and both `--automation-*-root` flags hold it to one folder. Never give it `--port`. `composite` drives it (run, photocraft-cli 0.24.6, 2026-12-22).
 - One `cadcraft-cli run` writes one `--export`: a second is refused with exit 2. More formats come from `convert` (`cadcraft-cli convert x.dxf x.svg`).
 - Each row of the commands table and each verified run carries an app version and the date.
+
+## Components and auto layout
+
+Every comp, screen and email drawn in FigCraft is built this way, so that the owner can change it in one place.
+
+- **What repeats is a component:** a button, a price line, a row, a footer, an icon. Its states and sizes are variants, and what changes from copy to copy is a property. The comp holds instances.
+- **Every box with children has auto layout:** the gaps and the margins are its numbers, not places typed by hand.
+- **Only what truly floats is placed freely,** such as words inside a picture or a product that crosses two parts. Its layer name starts with `overlay/`, and its own children are in auto layout again.
+- Colours, type and spaces come from the token file.
 
 ## FigCraft facts from the trials
 

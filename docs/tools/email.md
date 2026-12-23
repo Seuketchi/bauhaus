@@ -8,6 +8,8 @@ It lints the email with `check.mjs email` against `LIMITS.md`, a table of client
 
 The words come from the writer's `words.md`, by slot id, and so does the plain-text part. `email` writes none of them, and `check.mjs email --words words.md` fails any line on the page that is not in the file, out of its order, or left out.
 
+For an email that sells, its `LOOK.md` says how to try three layouts, design the phone first, lead the eye to the button and give the page a last look.
+
 The parts a client repeats in every email (top bar, logo, button, sign-off, footer, decorations) are copied from the `DESIGN.md`, never redrawn, and marked `data-part` in the HTML. `check.mjs email-set` compares them across the emails of a set.
 
 ## When to reach for it
@@ -18,6 +20,8 @@ The parts a client repeats in every email (top bar, logo, button, sign-off, foot
 Skip it for the words of the email, for a web page or an app screen.
 
 ## Common questions
+
+**What if a client wants a campaign or a flow?** A campaign is sent on a chosen day to a chosen group. A flow is sent by the platform after someone does something. `SETS.md` has the plan for each: what starts it, what stops it, and one job for each email.
 
 **Is the email tested in Outlook for Windows?** No. The hand-over says "not tested in Outlook for Windows" until a real test exists. Which rendering engine Outlook for Windows uses today has no primary source, so the rows cite caniemail's tests only.
 
@@ -31,8 +35,12 @@ Skip it for the words of the email, for a web page or an app screen.
 
 **What if the client has no brand kit?** `brand` makes one first, from the client's past pieces, and the email starts after it.
 
+**When does the owner first see a selling email?** Three times before the HTML: the parts in words, from the writer; the top part of the comp; then the whole comp.
+
 ## It's working if
 
+- A campaign or a flow was agreed as a plan in words before its first email was drawn.
+- A GIF says everything in its first frame and stops within five seconds.
 - `check.mjs email email.html --limits LIMITS.md --words words.md` passes and prints which files it read.
 - In a set, `check.mjs email-set` passes: every email has the same locked parts.
 - Every colour pair passes `check.mjs contrast --min`: 4.5:1 for text and 3:1 for a button or other interface part.
