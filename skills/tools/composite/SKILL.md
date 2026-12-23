@@ -39,6 +39,21 @@ A step is `[command, settings]`. The second call prints what a command takes. A 
 3. Work from back to front: ground, light, far things, shadows, subjects, whatever stands before them, fades, grain.
 4. Read the PNG as an image, then each part of it at full size. A small view hides a rough edge and shows bands that are not there.
 
+## Match the photographs first
+
+Photographs from different places differ in light and colour before anything is joined, and a grade over the whole does not hide it. So when the parts come from more than one shoot, bring them together in LightCraft, each on its own copy, before a cut-out is made:
+
+1. Choose the leading photograph: the thing for sale, or the ground it stands on. The others move towards it.
+2. Set white balance first (`wb.temp`, `wb.tint`), then exposure, then contrast, highlights and shadows, saturation last. Compare on something neutral that both show, such as white cloth, a plate or grey stone.
+3. Take controls and values from `develop.controls`, since the app moves a value past its limits without an error.
+4. Put the copies side by side and look. Then join them, and keep the final light grade over the whole in PhotoCraft.
+
+```sh
+timeout 60 env XDG_DATA_HOME=/project/study/xdg/data XDG_CONFIG_HOME=/project/study/xdg/config XDG_CACHE_HOME=/project/study/xdg/cache lightcraft-cli render /project/study/src/salmon.jpg -o /project/study/src/salmon-matched.jpg --set wb.temp=5600 --set light.exposure=0.3 --quality 95
+```
+
+White stays white, food and skin keep their own colour, and nothing is pushed until it glows. Parts from one shoot already agree: skip this. The values go in the hand-over.
+
 ## What the join rests on
 
 - **One scene.** Every part takes the same light, from the same side, in the same colours (row CX1).
