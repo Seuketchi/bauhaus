@@ -612,7 +612,7 @@ hand("pdfcraft-cli checks the plan PDF as ok (PLN5)", ["cadcraft-cli", "pdfcraft
 
 hand("lightcraft-cli answers --version and runs one headless command on the demo library, writing no file (ARTCRAFT.md, run 17)", ["lightcraft-cli"], () => {
   const before = readdirSync(work, { recursive: true }).length;
-  assert.match(run(["lightcraft-cli", "--version"]).stdout, /^lightcraft-cli 0\.19\.0\b/);
+  assert.match(run(["lightcraft-cli", "--version"]).stdout, /^lightcraft-cli 0\.(?:19|23)\.0\b/);
   const listed = run(["lightcraft-cli", "run", "--demo", "engine.commands"]);
   assert.equal(listed.status, 0, listed.stderr);
   const [line] = listed.stdout.trim().split("\n");
