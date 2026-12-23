@@ -5,10 +5,12 @@ A stage is approved and locked only by the owner. The craft pass and the reviewe
 ## The stages
 
 - `brief`, or `proposal` on a small job: what is being made. The owner's go approves a proposal's scope, but the proposal is locked only once the writer's words and the designer's examples are in and `check.mjs proposal` passes; its row quotes the owner's go, with the date it was given, and takes the hash then. `check.mjs approvals` refuses a proposal row whose file does not pass.
-- `comp`: the look before building, such as the email comp or the first draft of a screen.
+- `comp`: the look before building: the first look of `SKILL.md`, and for an email the whole comp after it. The two are told apart by the names of their files, such as `first-look.png` and `comp.png`, and each has its own rows.
+
+The plan of a campaign or a flow, `plan.md`, is locked with the proposal, by the same words.
 - `final`: the files handed over.
 
-A small job may go from `proposal` to `final` with no `comp`.
+A small job may go from `proposal` to `final` with no `comp` only when the first look is the whole piece, or the owner is away.
 
 ## The file
 
@@ -37,3 +39,6 @@ Rounds: <n>
 A file must match the hash of its latest sign-off, unless a change request dated on or after that sign-off reopens its stage with a go-ahead. Once the change is made and the owner approves again, a new sign-off row records the new hash and locks the stage again. A locked file that changed with no such request fails, and the check names the file and the stage.
 
 At the `final` sign-off, the lead files the job into the library (`LIBRARY.md`): the sources, the approved piece, and the change requests as lessons. The file is kept after the job. What the owner approved, and what was asked for after, is the record of the job.
+
+- **A plan that has to change.** When the work shows that an agreed plan cannot stand, the designer stops, says why, and puts the new plan to the owner. The yes is a change request that reopens `proposal`; the plan is then corrected everywhere it is written, and signed again.
+- **A yes with a small fix.** "Yes, and soften the shadow" signs the file as it was shown and adds a change request for the fix. A fix the designer offered and the owner agreed to is written the same way.

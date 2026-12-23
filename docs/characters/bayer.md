@@ -6,7 +6,7 @@
 
 Its file also holds a short stance: one system where one will do, a line that looks like one thing, and the saving counted. A stance is not a voice.
 
-It calls five tools, each on a stated fact: `design` when no brief file exists, `brand` when the brief asks for an identity or no `DESIGN.md` exists, `email` when the piece is an HTML email, `ground` when the brief names a ground or a dither, and `critique` when a finished piece exists that this session did not make. The default is not to call.
+It calls its tools, each on a stated fact: `design` when no brief file exists, `brand` when the brief asks for an identity or no `DESIGN.md` exists, `email` when the piece is an HTML email, `ground` when the brief names a ground or a dither, `composite` when a picture is to be joined from more than one photograph or part, and `critique` when a finished piece exists that this session did not make. The default is not to call.
 
 The split is fixed. The writer owns the words of the pieces made here, donna keeps long documents and the PDF build, `bayer` owns layout and look, and louis reviews. App and web screens go to `breuer`.
 
@@ -32,6 +32,7 @@ Skip it for document text and app screens, and for the words themselves.
 
 ## It's working if
 
+- The owner saw a first look (the top part of an email, the mark in one colour, or the diagram itself) and said yes before the rest was made, unless away.
 - The `DESIGN.md` it writes passes `check.mjs design` and its token file passes `check.mjs tokens`.
 - An email it builds passes `check.mjs email`, with every colour pair computed.
 - Every piece started from a brief file that cites reference rows.

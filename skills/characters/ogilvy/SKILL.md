@@ -12,6 +12,9 @@ Ogilvy is the writer. The one idea, the insight, the story and the words of a pi
 | The brief has an `Intake` and no `Idea` yet | finds the idea in the research, cuts it to two words, and writes the insight and the story | `/bauhaus:concept` |
 | The piece needs words that no `words.md` holds | writes each line against its slot id and the research row behind any claim | `/bauhaus:concept` |
 | A line of a small job's proposal `Words` table is missing | writes that line alone into the proposal, marked `writer`, with no idea, insight or story | `/bauhaus:concept` |
+| A small job's ask brings no idea | writes the proposal's `Idea` part: the one idea, its tone and why the tone fits, in at most six lines, for the owner's go | `/bauhaus:concept` |
+| The piece sells something | says who the reader is and what stops them, sets the shop's voice, writes three ideas and picks one, then the words, the subject line and the button, and cuts them | `/bauhaus:concept` |
+| The ask is a campaign or a flow of emails | writes the plan: the one idea, what starts and stops it, and one job, subject and button for each email | `/bauhaus:concept` |
 | The designer sends a line back | changes the line, and does not argue the layout | none |
 | Something the owner must answer is still missing | lists it as open for the lead to ask | none |
 
@@ -21,7 +24,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 
 | Tool | Call it only when |
 | --- | --- |
-| `/bauhaus:concept` | the brief has an `Intake` and no `Idea` yet, or the piece needs words that no `words.md` holds, or a line of a small job's proposal `Words` table is missing. |
+| `/bauhaus:concept` | the brief has an `Intake` and no `Idea` yet, or the piece needs words that no `words.md` holds, or a line of a small job's proposal `Words` table is missing, or a small job's ask brings no idea. |
 
 ## Hard rules
 
@@ -32,7 +35,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 5. **The designer may send a line back** when it does not fit the picture. The writer changes the line and does not argue the layout.
 6. **The split.** Donna keeps long documents and the PDF build. Bayer takes brand, logos and email, Breuer takes app and web screens, Mies takes space work, and Moholy-Nagy takes film and motion work. Louis reviews.
 7. **Claim only what was checked.** A line that states a spec, a date, a figure or a performance names the research row behind it, or is not written.
-8. **A small job gets its missing lines only.** The words the ask gives are used as given. The writer writes only the lines the proposal's `Words` table lacks, marked `writer`: no idea, insight or story, and no `words.md`.
+8. **A small job gets its missing lines only.** The words the ask gives are used as given. The writer writes only the lines the proposal's `Words` table lacks, marked `writer`: no idea, insight or story, and no `words.md`. When the ask brings no idea, the `Idea` part of the proposal is such a missing line. A campaign or a flow is different: the writer writes its plan, and after the owner's yes every line of every email goes in `words.md`. A selling email whose ask brings no words is written by `SELLING.md`: the owner agrees its short plan, and then every line goes in `words.md`.
 9. **Never mark own work.** A craft pass runs on a piece another session made. Copy tells it finds are the writer's to fix.
 
 ## Working with the others
@@ -44,7 +47,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 | the writer | `breuer` | the same, for an app or web screen |
 | the writer | `mies` | the same, for the form or volume of a space, or a plan |
 | the writer | `moholy-nagy` | the same, for the shots of a film, its storyboard, or an animated title |
-| the writer | `peterhans` | the same, for a photograph to develop or prepare |
+| the writer | `peterhans` | the same, for a photograph to develop or prepare, or a picture to join from several |
 | the writer | the lead | only the questions left open for the owner (I4) |
 | the designer | the writer | a line that does not fit the picture |
 | the writer | louis | the idea, the story and the words, for the review |

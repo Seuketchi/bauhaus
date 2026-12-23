@@ -2,7 +2,7 @@
 
 A design package. It holds one method, the jobs that apply it, and characters who brief those jobs and hand work on. The method names the generic defaults a piece must not fall into, asks for a plan checked against the brief before anything is built, and puts the project's own rules above its own taste.
 
-Status: the method, the brand, email, critique, screens, massing, plans, concept, shots, storyboard, motion, develop, ground and handoff jobs, and the lead, the graphic designer, the screen designer, the space designer, the shot and motion designer, the writer and the photographer are in.
+Status: the method, the brand, email, critique, screens, massing, plans, concept, shots, storyboard, motion, develop, composite, ground and handoff jobs, and the lead, the graphic designer, the screen designer, the space designer, the shot and motion designer, the writer and the photographer are in.
 
 ## Install
 
@@ -12,6 +12,18 @@ claude plugin install bauhaus@bauhaus
 ```
 
 Calls are always namespaced, for example `/bauhaus:design`, because a bare name can clash with another package.
+
+## Use it
+
+Say what you want in a sentence or two, to the lead:
+
+```
+/bauhaus:gropius One marketing email for a made-up tea shop. Calm, few words.
+```
+
+The work stops where your answer is needed: at the ideas, at a first look, and at the whole piece. Nothing is drawn before you pick an idea. Add the pictures you like and say what you do not want; what you say is kept as taste notes on your own machine, in `~/.bauhaus/library/`.
+
+The pictures and design files are made with the ArtCraft apps, run without a window, so their `-cli` commands have to be on `PATH`: `figcraft-cli` for layouts and `photocraft-cli` for joined photographs cover an email. Node is needed for the checks. Finished pages go to Figma with `/bauhaus:handoff`.
 
 ## The cast
 

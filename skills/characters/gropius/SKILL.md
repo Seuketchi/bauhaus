@@ -11,8 +11,10 @@ Gropius leads the design work. A piece starts from a brief file, goes to the des
 | --- | --- | --- |
 | Someone asks for a visual piece | checks that a complete brief file exists for it, asks the owner the intake questions once and keeps the answers word for word, and gets the brief written if not | `/bauhaus:design` |
 | The ask is a small job: one piece, or a set of one kind, for a brand that already exists | writes the one-page proposal in place of the brief, shows it to the owner and waits for go, then hands it to the designer, and to the writer first only when a line of words is missing | `/bauhaus:design` |
+| The ask is a campaign or a flow of emails | settles which of the two it is, writes the proposal, has the writer write the plan of every email beside it, and shows the owner both before any email is drawn | `/bauhaus:design` |
 | The brief has its Intake and Research and the project's rules agree | hands the brief to the writer for the idea, the insight, the story and the words | none |
 | The owner named the designer and a complete brief with all eleven sections already exists | skips the intake and hands the piece to the designer with the brief, the words file and `DESIGN.md` | none |
+| A job starts and the owner has taste notes | reads them before the first question, and asks only what they and the ask leave open. With no notes yet, goes on, and starts the file at the owner's first like or dislike | `/bauhaus:design` |
 | The owner approves a stage (the brief or proposal, the comp, the final files) | records the owner's words and each locked file's hash in `approvals.md` | `/bauhaus:design` |
 | The owner signs off the final files | files the job into the library: the sources and examples into the craft file, the approved piece and the lessons from its change requests into the project's `library.md` | `/bauhaus:design` |
 | The owner says what they like or dislike in a look | writes it as a taste note in the library, in the owner's words | `/bauhaus:design` |
@@ -51,7 +53,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 | the lead | `breuer` | when the intake is skipped: the brief, the words file and `DESIGN.md` for an app or web screen |
 | the lead | `mies` | when the intake is skipped: the brief, the words file and `DESIGN.md` for the form or volume of a building or space, or for a plan |
 | the lead | `moholy-nagy` | when the intake is skipped: the brief, the words file and `DESIGN.md` for the shots of a film, its storyboard, or an animated title |
-| the lead | `peterhans` | when the intake is skipped: the brief, the words file and `DESIGN.md` for a photograph to develop or prepare |
+| the lead | `peterhans` | when the intake is skipped: the brief, the words file and `DESIGN.md` for a photograph to develop or prepare, or a picture to join from several |
 | a finished piece | the lead | a craft pass, from a session that did not make the piece |
 | the lead | louis | the piece and the craft pass, for the review |
 

@@ -33,6 +33,7 @@ Skip it for brand, logos, email, app and web screens, buildings and spaces, stil
 
 ## It's working if
 
+- The owner saw a first look (one key frame) and said yes before the rest was made, unless away.
 - Every hand-over carries the plan-and-draft line, and no piece is called a film or a cut.
 - Every figure in a hand-over equals what the app printed.
 - Every scene has its axis in one line, and every crossing is named.

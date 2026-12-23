@@ -29,6 +29,7 @@ Skip it for brand, logos, email and document text.
 
 ## It's working if
 
+- The owner saw a first look (the screen that matters most, in its loaded state) and said yes before the rest was made, unless away.
 - Every screen spec starts with the rules it applied, and the headings exist in the files named.
 - No app code appears in its output.
 - Every colour pair in its notes is computed.

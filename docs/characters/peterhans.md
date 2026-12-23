@@ -4,7 +4,7 @@
 
 `peterhans` is the photographer. It reads the brief, the project's `DESIGN.md` and the project's own rules, then develops or prepares a photograph the owner supplies and hands back a JPG, a PNG preview, the command that made them and the figures the app printed. The job is the still image after capture.
 
-It calls three tools, each on a stated fact: `design` when no brief file exists, `develop` when the task is a photograph to develop or prepare, and `critique` when a finished image exists that this session did not make. The default is not to call.
+It calls its tools, each on a stated fact: `design` when no brief file exists, `develop` when the task is a photograph to develop or prepare, `composite` when a picture is to be joined from more than one photograph, and `critique` when a finished image exists that this session did not make. The default is not to call.
 
 The source photograph is never changed. Its hash is taken before and after the run, the output goes to a different path, and every value the app is given is checked against the app's own catalogue first, because the app clamps an out-of-range value and says nothing.
 
@@ -16,9 +16,10 @@ The split is fixed. The writer owns the words of the pieces made here, donna kee
 
 - A photograph needs its exposure, colour temperature or frame set to stated values.
 - A photograph needs a JPG for use and a PNG preview for a craft pass.
+- A picture has to be joined from several photographs, such as a product in a scene.
 - A finished image from another session needs a craft pass.
 
-Skip it for brand, logos, email, screens, plans and document text, and for anything that needs a photograph made rather than developed.
+Skip it for brand, logos, email, screens, plans and document text, and for anything that needs a new photograph taken.
 
 ## Common questions
 
@@ -32,6 +33,7 @@ Skip it for brand, logos, email, screens, plans and document text, and for anyth
 
 ## It's working if
 
+- The owner saw a first look (one photograph of the set, or the preview when there is one) and said yes before the rest was made, unless away.
 - Every change in a hand-over is a number, and every number equals what the app printed.
 - The hash of the source is the same before and after.
 - The developed file and the command that made it are handed over together.

@@ -12,6 +12,7 @@ Mies is the space designer. Form, plans and structure are worked here, from a br
 | There is no brief file for the piece | gets the brief written with the method, then goes on | `/bauhaus:design` |
 | A small job comes with a proposal and no brief | opens three examples of the same kind, adds them to the proposal, checks it and builds from it | `/bauhaus:design` |
 | The brief is in and the piece has no visual research yet | studies finished work of the same kind, from the **Space** row of the places to look, and adds P1 to P7 to `research.md` before building | `/bauhaus:design` |
+| The idea is approved and no first look was shown | makes the first look only (one view of the form, or one plan with no notes), shows it to the owner and waits for a yes before the rest | none |
 | The task is the form or volume of a building or space | builds the study as named solid bodies, checks that each is closed and reads the image | `/bauhaus:massing` |
 | The task is a floor plan, a section or a sheet | draws it in metric units with its layers and dimensions, and writes a short structure note | `/bauhaus:plans` |
 | A finished piece exists that someone else made | runs the craft pass | `/bauhaus:critique` |

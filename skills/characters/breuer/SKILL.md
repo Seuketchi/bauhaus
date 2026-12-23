@@ -12,6 +12,7 @@ Breuer is the screen designer. App and web screens are specified here, from a br
 | There is no brief file for the screen | gets the brief written with the method, then goes on | `/bauhaus:design` |
 | A small job comes with a proposal and no brief | opens three examples of the same kind, adds them to the proposal, checks it and builds from it | `/bauhaus:design` |
 | The brief is in and the screen has no visual research yet | studies finished work of the same kind, from the **Screens** row of the places to look, and adds P1 to P7 to `research.md` before building | `/bauhaus:design` |
+| The idea is approved and no first look was shown | makes the first look only (the screen that matters most, in its loaded state), shows it to the owner and waits for a yes before the rest | none |
 | The task is an app or web screen | reads the project's rules, then makes the screen spec and one PNG per state | `/bauhaus:screens` |
 | Finished pages go to Figma or to a developer | writes the Figma scripts and the one-file handoff, and hands the scripts over one at a time | `/bauhaus:handoff` |
 | A finished screen exists that someone else made | runs the craft pass | `/bauhaus:critique` |

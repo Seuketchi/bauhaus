@@ -12,7 +12,7 @@
 //   check.mjs approvals <approvals.md>
 //   check.mjs hash <file> [<file> ...]
 //   check.mjs library <file>
-//   check.mjs email <file.html> [--limits <LIMITS.md>] [--words <words.md>]
+//   check.mjs email <file.html> [--limits <LIMITS.md>] [--words <words.md> [--slots <prefix>]]
 //   check.mjs email-set <a.html> <b.html> [<more.html> ...]
 //   check.mjs parts-set <a.html> <b.html> [<more.html> ...]
 //   check.mjs roles <piece.html> --design <DESIGN.md>
@@ -24,7 +24,7 @@
 // could not run. Nothing here reads the clock: dates are arguments.
 
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { inflateSync } from "node:zlib";
 import { createHash } from "node:crypto";
@@ -38,7 +38,7 @@ const fail = (message) => {
 };
 
 // Flags that take a value. Anything else starting with "--" is an error.
-const VALUE_FLAGS = new Set(["--design", "--min", "--as-of", "--trends", "--brief", "--brand", "--render", "--references", "--limits", "--only", "--tells", "--words"]);
+const VALUE_FLAGS = new Set(["--design", "--min", "--as-of", "--trends", "--brief", "--brand", "--render", "--references", "--limits", "--only", "--tells", "--words", "--slots"]);
 function parseArgs(argv) {
   const positional = [];
   const flags = {};
@@ -696,7 +696,8 @@ function approvalsProblems(text, base) {
     if (!file) problems.push(`${at}: no File`);
     if (!/^[0-9a-f]{64}$/i.test(hash ?? "")) problems.push(`${at}: SHA-256 is not 64 hex characters`);
     // A small job's proposal is locked only once its words and examples are in (SIGN-OFF.md).
-    if (stage === "proposal" && file && existsSync(resolve(base, file))) {
+    // The plan of a campaign or a flow is agreed with it and has no such shape of its own.
+    if (stage === "proposal" && file && basename(file) !== "plan.md" && existsSync(resolve(base, file))) {
       const unfinished = parseProposal(readFileSync(resolve(base, file), "utf8"), parseTells().map((r) => r.id)).problems;
       if (unfinished.length) problems.push(`${at}: ${file} is locked before it passes check.mjs proposal`);
     }
@@ -1460,9 +1461,13 @@ function wordsRows(file) {
 
 // Every line on the page comes from words.md, in the order words.md gives, and no line of words.md is left out.
 // Text inside a data-part element is the brand's, not the writer's, and is not read.
-function wordsProblems(html, file) {
-  const rows = wordsRows(file);
-  if (!rows.length) return [`${file}: no rows with words`];
+// One file holds the words of every email of a set: with a prefix, only its slots count, and the subject and preview
+// lines are not on the page. A slot with no prefix of any email (the shop's name, the footer) is shared: it may stand anywhere.
+function wordsProblems(html, file, prefix) {
+  const all = wordsRows(file);
+  const rows = prefix ? all.filter((r) => r.slot.startsWith(`${prefix}-`) && !/-(?:subject|preview)$/.test(r.slot)) : all;
+  const shared = prefix ? all.filter((r) => !/^e\d+-/.test(r.slot)) : [];
+  if (!rows.length) return [`${file}: no rows with words${prefix ? ` for ${prefix}` : ""}`];
   let body = html;
   for (const part of partsOf(html)) body = body.replace(part.html, " ");
   const nodes = readPiece(body.replace(/<title\b[\s\S]*?<\/title>/gi, " ")).textNodes;
@@ -1476,6 +1481,7 @@ function wordsProblems(html, file) {
       at = later;
       continue;
     }
+    if (shared.some((r) => r.key.includes(key))) continue;
     const earlier = rows.findIndex((r) => r.key.includes(key));
     if (earlier >= 0) problems.push(`out of the order of words.md: "${node}" (slot ${rows[earlier].slot}) comes after slot ${rows[at].slot}`);
     else problems.push(`text not in words.md: "${node}"`);
@@ -1496,7 +1502,7 @@ function limitsRows(file) {
 }
 
 function emailCommand({ positional, flags }) {
-  if (positional.length !== 1) fail("usage: email <file.html> [--limits <LIMITS.md>] [--words <words.md>]");
+  if (positional.length !== 1) fail("usage: email <file.html> [--limits <LIMITS.md>] [--words <words.md> [--slots <prefix>]]");
   const html = readText(positional[0]);
   const p = readPiece(html);
   const problems = [];
@@ -1541,8 +1547,8 @@ function emailCommand({ positional, flags }) {
     notes.push("LIMITS.md rows were not checked: no --limits file given");
   }
   if (flags.words) {
-    for (const problem of wordsProblems(html, flags.words)) add(problem);
-    read.push(`words read: ${flags.words}`);
+    for (const problem of wordsProblems(html, flags.words, flags.slots)) add(problem);
+    read.push(`words read: ${flags.words}${flags.slots ? ` (${flags.slots})` : ""}`);
   } else {
     notes.push("words.md was not read: no --words file given, so the words on the page are unchecked");
   }
