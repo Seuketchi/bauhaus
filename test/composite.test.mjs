@@ -57,3 +57,14 @@ test("a flow on a small job has a plan page and a words file, and an offer that 
   assert.match(read("skills/tools/design/SKILL.md"), /`email-set /);
   assert.match(read("skills/tools/email/SETS.md"), /offer outlives the last email/i);
 });
+
+test("the composite skill: photographs from more than one shoot are matched before the join (CPS5)", () => {
+  const skill = read("skills/tools/composite/SKILL.md");
+  const at = skill.indexOf("## Match the photographs first");
+  assert.ok(at > 0 && at < skill.indexOf("## What the join rests on"), "the matching comes before the join");
+  const part = skill.slice(at, skill.indexOf("## What the join rests on"));
+  assert.match(part, /lightcraft-cli render/);
+  assert.match(part, /white balance first/i);
+  assert.match(part, /on its own copy/);
+  assert.match(part, /develop\.controls/);
+});

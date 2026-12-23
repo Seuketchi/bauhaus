@@ -6,6 +6,8 @@
 
 The parts are photographs: none comes from an image generator. One light, softer far things and a shadow under each part make them read as one scene, and each of those rules rests on an opened row of `REFERENCES.md`.
 
+Photographs from different places are first matched in light and colour in LightCraft, each on its own copy, and the join is graded as a whole at the end.
+
 `composite.mjs` runs the steps. It refuses a path outside the picture's folder and never saves over a source.
 
 ## When to reach for it

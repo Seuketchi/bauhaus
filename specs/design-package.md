@@ -403,6 +403,7 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - CPS2 [T] The SKILL.md allows other photographs only from a source whose licence covers the use, with page, licence and date in `SOURCES.md`, none from an image generator, and a recognisable person only on the owner's word.
 - CPS3 [R] A steps file with `new`, `place`, a layer and `save` runs to exit 0 and writes the layered file and the PNG.
 - CPS4 [J] One light, softer far parts and a shadow under each part, by the opened rows of its `REFERENCES.md`.
+- CPS5 [T] (added 2026-12-23) Photographs from more than one shoot are matched in LightCraft before the join, each on its own copy: white balance, exposure, contrast, then saturation, towards one leading photograph, with values from `develop.controls`.
 
 **`ground` (tool). Grounds and dither as files.** Owns `REFERENCES.md`, `ground.mjs`, `dither.mjs` and `raster.mjs`. It is the first tool that ships its own generator code (ADR 0004). Produces a PNG, or an SVG for a dither and an ASCII tile, and `ground.sh`, the commands that made them.
 
