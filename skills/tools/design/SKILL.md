@@ -50,6 +50,7 @@ Every job, small or full, shows the owner one small part of the real piece befor
 | --- | --- |
 | Email | the top part, at both widths |
 | Brand | the mark in one colour, large and at its smallest size |
+| Poster | three ideas side by side, small, each on a wall at true scale |
 | App or web screen | the screen that matters most, in its loaded state |
 | Photograph | one photograph, when there are several; the preview, when there is one |
 | Shots, storyboard, motion | one key frame |

@@ -1,6 +1,6 @@
 {
   "name": "bauhaus",
-  "description": "A design package: a method, jobs and characters for brand, email, screens, spaces, film, motion and photography.",
+  "description": "A design package: a method, jobs and characters for brand, email, posters, screens, spaces, film, motion and photography.",
   "author": {
     "name": "Tristan Jadman"
   },
@@ -28,6 +28,7 @@
     "./skills/characters/peterhans",
     "./skills/tools/develop",
     "./skills/tools/ground",
-    "./skills/tools/composite"
+    "./skills/tools/composite",
+    "./skills/tools/poster"
   ]
 }
