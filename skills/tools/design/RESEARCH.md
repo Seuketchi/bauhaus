@@ -26,12 +26,13 @@ How the step fetches a page is not fixed by this package: use whatever fetch you
 
 ## Where to look
 
-Places that hold finished work of each kind. They are where the search starts, not sources: a piece enters P1 only once it has been opened and its maker is named. The split follows each site's `robots.txt` as read on 2026-11-12 for a search or gallery page; it changes, so read it again before a fetch (R6). A site open to a fetch can still answer with a sign-in wall, and then it is closed too.
+Places that hold finished work of each kind. They are where the search starts, not sources: a piece enters P1 only once it has been opened and its maker is named. The split follows each site's `robots.txt` as read on 2026-11-12 for a search or gallery page, and on 2026-12-24 for the **Posters** row; it changes, so read it again before a fetch (R6). A site open to a fetch can still answer with a sign-in wall, and then it is closed too.
 
 | Craft | Open to a fetch | The owner's browser only |
 | --- | --- | --- |
 | **Brand and logos** | Brand New (underconsideration.com/brandnew), Fonts In Use, Dribbble | Pinterest, Google Images, Behance |
 | **Email** | Really Good Emails | Pinterest, Google Images, Milled |
+| **Posters** | Wikimedia Commons, MoMA (the collection), Fonts In Use, D&AD | Pinterest, Google Images, Ads of the World |
 | **Diagrams** | Information is Beautiful, Information is Beautiful Awards, Visual Capitalist, The Pudding, Dribbble | Pinterest, Google Images, Behance, Data Viz Project |
 | **Screens** | Mobbin, Dribbble, Awwwards, Land-book | Pinterest, Google Images |
 | **Space** | ArchDaily, Dezeen, Divisare | Pinterest, Google Images |

@@ -122,7 +122,7 @@ describe("registration", () => {
   test("plugin.json lists the characters and the tools, and has no version", () => {
     const wanted = ["skills/characters/bayer", "skills/characters/gropius", "skills/tools/design", "skills/tools/brand", "skills/tools/email", "skills/tools/critique"];
     assert.deepEqual(registered.slice(0, wanted.length), wanted);
-    assert.deepEqual(registered.slice(wanted.length), ["skills/characters/breuer", "skills/tools/screens", "skills/tools/handoff", "skills/characters/mies", "skills/tools/massing", "skills/tools/plans", "skills/characters/ogilvy", "skills/tools/concept", "skills/characters/moholy-nagy", "skills/tools/shots", "skills/tools/storyboard", "skills/tools/motion", "skills/characters/peterhans", "skills/tools/develop", "skills/tools/ground", "skills/tools/composite"]);
+    assert.deepEqual(registered.slice(wanted.length), ["skills/characters/breuer", "skills/tools/screens", "skills/tools/handoff", "skills/characters/mies", "skills/tools/massing", "skills/tools/plans", "skills/characters/ogilvy", "skills/tools/concept", "skills/characters/moholy-nagy", "skills/tools/shots", "skills/tools/storyboard", "skills/tools/motion", "skills/characters/peterhans", "skills/tools/develop", "skills/tools/ground", "skills/tools/composite", "skills/tools/poster"]);
     assert.ok(!registered.some((d) => /ui-ux-pro-max/.test(d)), "the optional lookup is not a skill of this package");
     assert.equal("version" in plugin, false);
     for (const dir of registered) assert.ok(exists(dir, "SKILL.md"), `${dir} has no SKILL.md`);
@@ -135,8 +135,8 @@ describe("registration", () => {
       for (const name of names) assert.match(model, new RegExp(`\\]\\(\\./${name}/SKILL\\.md\\)`), `${name} is not under Model-invoked in skills/${bucket}/README.md`);
     };
     listed("characters", ["bayer", "breuer", "gropius", "mies", "moholy-nagy", "ogilvy", "peterhans"]);
-    listed("tools", ["brand", "composite", "concept", "critique", "design", "develop", "email", "ground", "handoff", "massing", "motion", "plans", "screens", "shots", "storyboard"]);
-    const BUCKET_OF = { breuer: "characters", mies: "characters", ogilvy: "characters", "moholy-nagy": "characters", peterhans: "characters", develop: "tools", composite: "tools", screens: "tools", handoff: "tools", massing: "tools", plans: "tools", concept: "tools", shots: "tools", storyboard: "tools", motion: "tools" };
+    listed("tools", ["brand", "composite", "concept", "critique", "design", "develop", "email", "ground", "handoff", "massing", "motion", "plans", "poster", "screens", "shots", "storyboard"]);
+    const BUCKET_OF = { breuer: "characters", mies: "characters", ogilvy: "characters", "moholy-nagy": "characters", peterhans: "characters", develop: "tools", composite: "tools", poster: "tools", screens: "tools", handoff: "tools", massing: "tools", plans: "tools", concept: "tools", shots: "tools", storyboard: "tools", motion: "tools" };
     for (const [name, bucket] of Object.entries(BUCKET_OF)) {
       assert.doesNotMatch(read("skills", bucket, name, "SKILL.md"), /^disable-model-invocation:/m);
       const line = read("skills", bucket, "README.md").split("\n").find((l) => l.includes(`./${name}/SKILL.md`));
@@ -172,7 +172,7 @@ describe("registration", () => {
 const CALLS = {
   ogilvy: ["concept"],
   gropius: ["design", "critique"],
-  bayer: ["design", "brand", "email", "ground", "composite", "critique"],
+  bayer: ["design", "brand", "email", "poster", "ground", "composite", "critique"],
   breuer: ["design", "screens", "handoff", "critique"],
   mies: ["design", "massing", "plans", "critique"],
   "moholy-nagy": ["design", "shots", "storyboard", "motion", "critique"],
@@ -182,6 +182,7 @@ const TRIGGERS = {
   design: /no brief file exists/i,
   brand: /brief asks for an identity|no `DESIGN\.md` exists/i,
   email: /piece is an HTML email/i,
+  poster: /piece is a poster or a flyer that will be printed/i,
   ground: /brief names a ground or a dither/i,
   critique: /finished piece exists that this session did not make/i,
   screens: /task is an app or web screen/i,
@@ -487,10 +488,11 @@ const REFS = {
   motion: "skills/tools/motion/REFERENCES.md",
   develop: "skills/tools/develop/REFERENCES.md",
   composite: "skills/tools/composite/REFERENCES.md",
+  poster: "skills/tools/poster/REFERENCES.md",
   concept: "skills/tools/concept/REFERENCES.md",
 };
 // The least number of rows each file holds.
-const ROW_FLOOR = { brand: 4, email: 4, screens: 4, massing: 4, plans: 4, concept: 5, shots: 5, storyboard: 4, motion: 3, develop: 9, composite: 4 };
+const ROW_FLOOR = { brand: 4, email: 4, screens: 4, massing: 4, plans: 4, concept: 5, shots: 5, storyboard: 4, motion: 3, develop: 9, composite: 4, poster: 4 };
 
 describe("REFERENCES.md rows", () => {
   test("a complete row has no problem", () => assert.deepEqual(rowProblems(GOOD_ROW), []));
@@ -594,7 +596,7 @@ describe("screens/REFERENCES.md", () => {
 
 // ---- the job skills ----
 
-const JOBS = ["brand", "email", "critique", "screens", "massing", "plans", "shots", "storyboard", "motion", "develop", "composite"];
+const JOBS = ["brand", "email", "critique", "screens", "massing", "plans", "shots", "storyboard", "motion", "develop", "composite", "poster"];
 const job = (name) => read("skills/tools", name, "SKILL.md");
 const citedRows = (source) =>
   [...source.matchAll(/\brows? ((?:[A-Z]{1,2}\d+)(?:(?:,\s*|\s+and\s+)[A-Z]{1,2}\d+)*)/g)].flatMap((m) => m[1].split(/,\s*|\s+and\s+/));
@@ -2200,7 +2202,7 @@ describe("the stance is mentioned once in the READMEs and on each affected docs 
 // RES8. Each designer runs the visual research for their own piece, from their craft's row of the places to look in
 // RESEARCH.md; the lead runs only the job layer.
 const CRAFTS = {
-  bayer: ["Brand and logos", "Email", "Diagrams"],
+  bayer: ["Brand and logos", "Email", "Posters", "Diagrams"],
   breuer: ["Screens"],
   mies: ["Space"],
   "moholy-nagy": ["Shots and motion"],
@@ -2228,6 +2230,35 @@ describe("each designer researches their own piece (RES8)", () => {
     const when = section(read("skills/characters/gropius/SKILL.md"), "When to call");
     assert.match(when, /job layer/i);
     assert.match(when, /designer[^.\n]*piece layer|piece layer[^.\n]*designer/i);
+  });
+});
+
+describe("a printed poster (POS1 to POS4)", () => {
+  const source = read("skills/tools/poster/SKILL.md");
+  test("where it hangs is asked first, and three ideas are shown on a wall before one is finished (POS1)", () => {
+    assert.match(section(source, "Before you draw"), /Where it hangs\*\* is asked first/);
+    const ideas = section(source, "Three ideas");
+    assert.match(ideas, /differ in idea and not in colour/);
+    assert.match(ideas, /true scale/);
+    assert.match(ideas, /Only that one is finished/);
+    assert.match(read("skills/tools/design/SKILL.md"), /^\| Poster \| three ideas/m);
+  });
+  test("one picture, one line, one thing to do, read at two distances (POS2)", () => {
+    assert.match(source, /One picture, one line, one thing to do/);
+    assert.match(source, /three metres[\s\S]*thirty centimetres/);
+  });
+  test("a drawn code says it does not scan, and a badge or a number waits for the owner (POS3)", () => {
+    const wrong = section(source, "What can go wrong");
+    assert.match(wrong, /does not scan[^\n]*say so on the poster/);
+    assert.match(wrong, /store badge[^\n]*only when the owner says/);
+  });
+  test("print: bleed and marks in the command, 7 pt, an A4 of its own, RGB said plainly and a proof first (POS4)", () => {
+    assert.match(source, /export [^\n]*--format pdf --bleed 3mm --crop-marks/);
+    const print = section(source, "Print");
+    assert.match(print, /own layout[^\n]*under 7 pt/);
+    assert.match(print, /files are RGB/);
+    assert.match(print, /proof on the real paper\*\* comes before a run/);
+    assert.match(section(source, "Hand over"), /README\.txt/);
   });
 });
 

@@ -987,6 +987,10 @@ test("library: diagrams is a craft a taste note can apply to (RES9)", () => {
   ok(LIB, lib(`# Taste\n\n## Notes\n\n| Date | Said | Applies to |\n| --- | --- | --- |\n| 2026-11-12 | "i actually love it" | diagrams |\n`));
 });
 
+test("library: posters is a craft a taste note can apply to", () => {
+  ok(LIB, lib(`# Taste\n\n## Notes\n\n| Date | Said | Applies to |\n| --- | --- | --- |\n| 2026-12-24 | "love the concept" | posters |\n`));
+});
+
 test("hash prints each file's SHA-256 for a sign-off row", () => {
   const r = ok(["hash", "piece.html"], dir({ "piece.html": PIECE }));
   assert.equal(r.first, `${sha(PIECE)}  piece.html`);
@@ -1030,7 +1034,7 @@ test("library: taste notes quote the owner and name what they apply to", () => {
   const taste = (row) => `# Taste\n\n## Notes\n\n| Date | Said | Applies to |\n| --- | --- | --- |\n${row}\n`;
   ok(LIB, lib(taste('| 2026-11-12 | "more white space" | all |')));
   bad(LIB, "Notes row 1: Said must quote the owner", lib(taste("| 2026-11-12 | more white space | all |")));
-  bad(LIB, 'Notes row 1: Applies to "posters" is not all or a craft', lib(taste('| 2026-11-12 | "x" | posters |')));
+  bad(LIB, 'Notes row 1: Applies to "billboards" is not all or a craft', lib(taste('| 2026-11-12 | "x" | billboards |')));
 });
 
 test("library: a project library holds approved work and that project's lessons (LIB3)", () => {

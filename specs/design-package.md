@@ -283,7 +283,7 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 **`bayer` (character). The graphic designer: brand, logos, email, critique.**
 
 - BAY1 [T] Same section, register and attribution tests as GRO1.
-- BAY2 [T] Calls only `/bauhaus:design`, `/bauhaus:brand`, `/bauhaus:email`, `/bauhaus:ground`, `/bauhaus:composite` (added 2026-12-23), `/bauhaus:critique`. Triggers: `design` when no brief file exists for the piece; `brand` when the brief asks for an identity or no `DESIGN.md` exists; `email` when the piece is an HTML email; `ground` when the brief names a ground or a dither; `composite` when the picture is to be joined from more than one photograph or part; `critique` when a finished piece exists that this session did not make.
+- BAY2 [T] Calls only `/bauhaus:design`, `/bauhaus:brand`, `/bauhaus:email`, `/bauhaus:poster` (added 2026-12-24), `/bauhaus:ground`, `/bauhaus:composite` (added 2026-12-23), `/bauhaus:critique`. Triggers: `design` when no brief file exists for the piece; `brand` when the brief asks for an identity or no `DESIGN.md` exists; `email` when the piece is an HTML email; `poster` when the piece is a poster or a flyer that will be printed; `ground` when the brief names a ground or a dither; `composite` when the picture is to be joined from more than one photograph or part; `critique` when a finished piece exists that this session did not make.
 - BAY3 [T] States the split: the writer owns the words of the pieces made here and donna keeps long documents and the PDF build; this character owns layout and look; louis reviews. App screens go to `breuer`.
 - BAY4 [T] Names no build process, no tool of it and no team size.
 
@@ -404,6 +404,15 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - CPS3 [R] A steps file with `new`, `place`, a layer and `save` runs to exit 0 and writes the layered file and the PNG.
 - CPS4 [J] One light, softer far parts and a shadow under each part, by the opened rows of its `REFERENCES.md`.
 - CPS5 [T] (added 2026-12-23) Photographs from more than one shoot are matched in LightCraft before the join, each on its own copy: white balance, exposure, contrast, then saturation, towards one leading photograph, with values from `develop.controls`.
+
+**`poster` (tool, FigCraft). A printed poster.** Added 2026-12-24 (owner's decision, after two posters made with the method alone).
+
+- POS1 [T] Where it hangs is asked first. Three ideas are shown, each on a wall at true scale, and only the one picked is finished.
+- POS2 [T] One picture, one line and one thing to do, read at three metres and again at thirty centimetres.
+- POS3 [T] A drawn code says on the poster that it does not scan and is tested to hold nothing; a store badge or a number appears only when the owner says it is true.
+- POS4 [T] PDFs with 3 mm bleed and crop marks, nothing under 7 pt, an A4 with its own layout, colour said plainly to be RGB, cut lines in their own file, a note for the printer, and a proof before a run.
+- POS5 [R] The two `figcraft-cli` calls of the SKILL.md run to exit 0 and write one page with the exact trim box.
+- POS6 [J] The idea needs a poster: its size, its wall, its paper or the person walking towards it.
 
 **`ground` (tool). Grounds and dither as files.** Owns `REFERENCES.md`, `ground.mjs`, `dither.mjs` and `raster.mjs`. It is the first tool that ships its own generator code (ADR 0004). Produces a PNG, or an SVG for a dither and an ASCII tile, and `ground.sh`, the commands that made them.
 
@@ -632,6 +641,8 @@ bauhaus/
   skills/tools/composite/SKILL.md
   skills/tools/composite/REFERENCES.md
   skills/tools/composite/composite.mjs
+  skills/tools/poster/SKILL.md
+  skills/tools/poster/REFERENCES.md
   skills/tools/handoff/SKILL.md
   skills/tools/handoff/figma.mjs
   skills/tools/handoff/extract.js
@@ -662,6 +673,7 @@ bauhaus/
   docs/characters/peterhans.md
   docs/tools/develop.md
   docs/tools/composite.md
+  docs/tools/poster.md
   docs/tools/ground.md
   docs/tools/concept.md
   docs/tools/critique.md

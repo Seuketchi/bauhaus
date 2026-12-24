@@ -764,7 +764,7 @@ commands.hash = hashCommand;
 
 // What each job leaves behind for the next (LIBRARY.md): a craft file and the owner's taste in ~/.bauhaus/library/,
 // and a project library beside DESIGN.md.
-const CRAFTS = ["brand-and-logos", "email", "diagrams", "screens", "space", "shots-and-motion", "photograph"];
+const CRAFTS = ["brand-and-logos", "email", "posters", "diagrams", "screens", "space", "shots-and-motion", "photograph"];
 const quoted = (text) => /^["“].+["”]$/.test(text ?? "");
 
 function libraryProblems(text) {
