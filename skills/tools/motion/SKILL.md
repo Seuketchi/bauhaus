@@ -1,9 +1,11 @@
 ---
 name: motion
-description: An animated title, graphic or effect as an EffectCraft project: a saved command list, keyframes read back, a poster frame that is the reduced-motion version, and a GIF render. Handed on as a plan and a draft, not a cut. Use when the task is an animated title, graphic or effect.
+description: An animated title, graphic or effect as an EffectCraft project: a saved command list, keyframes read back, a poster frame that is the reduced-motion version, and a GIF render. Handed on as a plan and a draft, not a cut. Also a short product film, approved in stills and a moving preview before it is drawn. Use when the task is an animated title, graphic or effect, or a short film for a product or an app.
 ---
 
 # Motion
+
+A short product film, such as an advert or a launch film for an app, follows `FILM.md` in this folder: what to ask first, the order of approval, which tool draws it, and `film.mjs`, which draws a timed web page frame by frame. The rest of this file is for one title, graphic or effect.
 
 An animated title, graphic or effect, built as one composition in EffectCraft with a few keyframes. Follow the `design` method first: its precedence list, its bans and its checks. The references for this craft are in `REFERENCES.md` in this folder, and the rules for driving the command-line apps are in the `design` tool's `ARTCRAFT.md`.
 

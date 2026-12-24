@@ -12,9 +12,12 @@ The craft rules are limited to timing, the move and the poster frame. No motion-
 
 Every hand-over lists the side file `.motion.ecproj.lock`, and says: this is a plan and a draft, not a cut. No film was made, no shot was taken and no footage was cut.
 
+A short product film follows `FILM.md` in the same folder. Stills come first, then a moving preview with its sound, then the full drawing, each after a yes. `film.mjs` draws a timed web page frame by frame.
+
 ## When to reach for it
 
 - The task is an animated title, graphic or effect.
+- The task is a short film for a product or an app, such as an advert or a launch film.
 - A move needs to be set and read back before it is finished elsewhere.
 
 Skip it for the shots of a film (use `shots`), for the frames of a film in order (use `storyboard`), and for a still image.
@@ -28,6 +31,8 @@ Skip it for the shots of a film (use `shots`), for the frames of a film in order
 **Why is there a lock file?** EffectCraft writes a side file beside a project opened with `--project`. It is expected and listed.
 
 **Can the GIF have a craft pass?** No. `critique` takes the poster PNG, and not the GIF or the project.
+
+**Why stills and a preview before the film?** A change to a still takes minutes, and a change to a drawn film can take hours. The owner judges the look on the stills and the movement and sound on the preview.
 
 ## It's working if
 

@@ -368,6 +368,8 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 - MOT5 [T] Never `effectcraft-cli script`, `--eval`, an expression field or `mcp`: the saved commands are scanned. Confinement as MAS7.
 - MOT6 [J] Timing and move rules cite opened film rows, not a motion-graphics source, because none was opened.
 - MOT7 [T] The `Minimum:` line in the brief for a `motion` piece is 2, with the reason `no motion source opened; two secondary film rows`.
+- MOT8 [T] A short product film follows `FILM.md`: what kind of film and which films the owner likes are asked first, and stills, a moving preview with sound and the full drawing each wait for a yes. "More" is a new idea, not a crop.
+- MOT9 [T] `film.mjs` draws a page that gives `window.seek(t)` and `window.ready`: frame n is the moment n / fps, `--to` is the first frame left out, and a wrong option stops it with the usage line.
 
 **The stance, in each character file** (amendment section 8; ADR 0003).
 
