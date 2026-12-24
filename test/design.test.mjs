@@ -2081,6 +2081,21 @@ test("LIBRARY.md describes the three files, their tables, the two-project rule a
   assert.match(text, /owner[^.\n]*(?:removes?|prunes?)/i);
 });
 
+test("RESEARCH.md: a new kind of screen starts from five real products and their users' complaints, and what they all do goes to the owner (RES10)", () => {
+  const part = designText("RESEARCH.md").split(/^## A new kind of screen$/m)[1]?.split(/^## /m)[0] ?? "";
+  assert.ok(part, "no A new kind of screen section");
+  assert.match(part, /before an idea or a first look is shown/i);
+  assert.match(part, /five or more real products/i);
+  assert.match(part, /how each was seen/i);
+  assert.match(part, /users complain about/i);
+  assert.match(part, /goes to the owner as a question/i);
+  assert.match(part, /small job/i);
+  const screens = readFileSync(new URL("../skills/tools/screens/SKILL.md", import.meta.url), "utf8");
+  const before = screens.split(/^## Before you draw$/m)[1].split(/^## /m)[0];
+  assert.match(before, /A new kind of screen[^\n]*RESEARCH\.md/);
+  assert.match(before, /five or more/i);
+});
+
 test("RESEARCH.md describes the file the checker reads: the head lines, the parts in order and the closing lists", () => {
   const text = designText("RESEARCH.md");
   for (const phrase of ["Date:", "Client:", "## Job facts", "## P1. Sources", "## P2. Source notes", "## P3. Register", "## P4. Not that", "## P5. Gaps and substitutes", "## P6. What the supplied pictures can carry", "## P7. Output to craft", "## Not checked", "## Open", "Better pictures change this", "no earlier piece"]) assert.ok(text.includes(phrase), phrase);
