@@ -26,6 +26,7 @@ The spec starts with `Rules applied:` and lists each rule used as `file:heading`
 
 - Write the brief file for the screen with the format in `design`, and cite at least three rows of `REFERENCES.md`, only rows marked `opened`. A lower minimum with a reason may be accepted when fewer than three opened rows fit the screen; the floor is one opened row, and the brief states the reason. A row marked `not opened` is never counted.
 - Start from the register of the screen's kind in `REGISTERS.md` when one fits, and add what the piece's own research shows. The register is a starting point and not a template, and the project's own rules outrank it: the brief names the register used and what the piece departs from.
+- A kind of screen this project has not studied yet starts with real products, before an idea or a first look is shown: five or more that do the same job, and what their users complain about, as **A new kind of screen** in the `design` tool's `RESEARCH.md` sets out. What they all do and this screen does not is put to the owner as a question.
 - The target size of the frame comes from the project's own rules or from the owner. If neither gives one, ask the owner and never guess; the hand-over says that none was given.
 - If the `ui-ux-pro-max` package is installed, `/ui-ux-pro-max:ui-ux-pro-max` may be called once for a suggestion on style, palette or type. It is never required, and a suggestion ranks below the project's own rules. Copy none of its data or text into the spec.
 

@@ -22,6 +22,8 @@ Skip it for an email, a logo or an identity, and for document text.
 
 **Does it write the screen's code?** No. The spec and the images go to the project's own gates and owners.
 
+**Does it look at other products first?** Yes, for each kind of screen the project has not studied yet: five or more real products that do the same job, and what their users complain about. What they all do and the new screen does not goes to the owner as a question before anything is drawn.
+
 **Where does the frame size come from?** From the project's rules or from the owner. If neither gives one, the hand-over says that none was given.
 
 **What if the project's rules and the brief disagree?** The project's rules win. The conflict is named by file and heading and by the brief line, and the owner is asked which yields.

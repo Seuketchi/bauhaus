@@ -24,6 +24,16 @@ Research is evidence for the brief, not a rule above it. A register or a referen
 
 How the step fetches a page is not fixed by this package: use whatever fetch you have in the session, read `robots.txt` first, and write down which one was used.
 
+## A new kind of screen
+
+A screen can look right and still leave out what every person who does this job expects from it. So before an idea or a first look is shown, the designer studies real products as well as their look. This holds for each kind of screen the project has not studied yet (a list, a player, a price page), and on a small job too, beside its three examples.
+
+- **Five or more real products** that do the same job, and for each: what the screen shows, what a person can do there and what comes first. Say how each was seen: used, the maker's own pictures, or a write-up. A product known from a write-up only does not count towards the five (R2).
+- **What their users complain about**, from public reviews: the complaints that come back, with the number of reviews read and where. No reviewer's name is kept.
+- **What they all do and this piece does not** goes to the owner as a question, before the drawing. The designer may recommend an answer and never settles it alone. When the owner is away, the piece follows what the products do, and the question heads the hand-over.
+
+The products and the complaints go under `Job facts`, the questions under `Open`, and what could not be seen under `Not checked`. A kind of screen already studied in this project is not studied again: name the file that holds it.
+
 ## Where to look
 
 Places that hold finished work of each kind. They are where the search starts, not sources: a piece enters P1 only once it has been opened and its maker is named. The split follows each site's `robots.txt` as read on 2026-11-12 for a search or gallery page; it changes, so read it again before a fetch (R6). A site open to a fetch can still answer with a sign-in wall, and then it is closed too.
