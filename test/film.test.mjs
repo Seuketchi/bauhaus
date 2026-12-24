@@ -13,6 +13,7 @@ import {
   SIZES, animaticLines, baseLines, boardProblems, boardSteps, clipFrames, crossings, edlLocs, expectedFrames, markerPlan, markersOf,
   motionProblems, parseShots, storyBeats, beatProblems, beatPanels, setProblems, shotLines, shotMarkers, shotProblems, totalSeconds, jsonl, allRows,
 } from "./film-lib.mjs";
+import { frameList, options } from "../skills/tools/motion/film.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (...p) => readFileSync(join(root, ...p), "utf8");
@@ -405,6 +406,41 @@ describe("motion (MOT1 to MOT7)", () => {
     assert.match(hand, /poster/i);
     assert.match(hand, /`\/bauhaus:critique` takes the poster PNG/);
     assert.match(hand, /not run/i);
+  });
+});
+
+describe("a short product film (MOT8, MOT9)", () => {
+  const film = read("skills", "tools", "motion", "FILM.md");
+  test("the kind of film and the films the owner likes are asked before anything is drawn", () => {
+    const before = section(film, "Before anything is drawn");
+    assert.match(before, /what kind of film/i);
+    assert.match(before, /films the owner likes/i);
+    assert.match(before, /"More" means a new idea/);
+    assert.match(before, /needs a source the owner accepts/i);
+  });
+  test("stills, a moving preview with its sound and the full drawing come in that order, and the first two wait for a yes", () => {
+    const order = section(film, "The order");
+    const at = ["Stills first", "A moving preview", "The full drawing", "Check the finished file"].map((x) => order.indexOf(x));
+    assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), at.join(" "));
+    assert.equal(order.match(/Wait for a yes/g)?.length, 2);
+  });
+  test("SKILL.md and the designer point to it", () => {
+    assert.match(tool("motion"), /`FILM\.md`/);
+    assert.match(read("skills", "characters", "moholy-nagy", "SKILL.md"), /short film for a product or an app/);
+  });
+  test("film.mjs: frame n is the moment n / fps, and parts side by side neither overlap nor leave a gap", () => {
+    assert.deepEqual(frameList(1, 4), [0, 1, 2, 3].map((n) => ({ n, t: n / 4 })));
+    const whole = frameList(25.5, 60);
+    assert.equal(whole.length, 1530);
+    assert.deepEqual([...frameList(25.5, 60, 0, 765), ...frameList(25.5, 60, 765)], whole);
+    assert.deepEqual(frameList(1, 10, 20), []);
+  });
+  test("film.mjs: the options are read, and a wrong one stops it", () => {
+    const o = options(["a.html", "--out", "d", "--at", "0.5,2", "--size", "1080x1920"]);
+    assert.deepEqual([o.page, o.out, o.width, o.height, o.frames], ["a.html", "d", 1080, 1920, [{ n: 0, t: 0.5 }, { n: 1, t: 2 }]]);
+    for (const bad of [[], ["a.html", "--seconds", "2"], ["a.html", "--out", "d"], ["a.html", "--out", "d", "--seconds", "2", "--at", "1"], ["a.html", "--out", "d", "--seconds", "x"],
+      ["a.html", "--out", "d", "--at", "1,,2"], ["a.html", "--out", "d", "--seconds", "2", "--size", "wide"], ["a.html", "--out", "d", "--seconds", "2", "--fps", "0"], ["a.html", "--out", "d", "--speed", "2"], ["a.html", "--out"]])
+      assert.throws(() => options(bad), Error, bad.join(" "));
   });
 });
 
