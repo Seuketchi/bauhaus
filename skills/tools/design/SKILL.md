@@ -69,10 +69,12 @@ The questions live here, once. The lead gets them by calling `design`, and a cha
 1. Who are you? (the brand, the product, the person behind it)
 2. Where are you going? (what this piece is for, and what should happen after someone sees it)
 3. Who is it for?
-4. How should it feel?
+4. How should it feel? And what would you hate to see?
 5. What is special? (if you had one sentence, what would it be)
 
 - **Ask for the material in the same message.** The copy, any past pieces, a brand kit, the pictures that set the mood, and the photographs or people the piece may use. Nothing starts on assumed copy, and a brief made before the mood pictures arrive is made again when they do. Each missing item is named once, plainly, with what it blocks.
+- **Ask what they would turn down, every time.** People often know what they dislike before they can say what they want. The answer fills the brief's line on what the piece must not look like. Only an answer already given leaves this half out.
+- **Keep the message short.** The questions come first, one line each, in everyday words, with no design terms. The missing material follows as one short list. What was found in the project is left out, unless it changes a question. The whole message stays under 150 words.
 - **Ask once.** Put every open question in one message. Do not ask a question the request, `DESIGN.md` or an earlier brief already answers; write where the answer came from, for example `from DESIGN.md section 1`.
 - **Keep the owner's words.** The brief's `Intake` section holds each answer as given, not tidied.
 - **An unanswered question is written down as unanswered.** The brief says `not answered`, the research step treats it as open, and nobody fills it by guess.
