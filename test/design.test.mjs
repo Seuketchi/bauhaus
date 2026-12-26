@@ -1953,7 +1953,7 @@ test("SKILL.md: Before you draw holds the intake and the research step, the brie
   assert.match(skill, /\| `brief <brief\.md>` \|[^\n]*eleven sections/);
 });
 
-test("SKILL.md: the intake is five questions asked once, in this order, and the rules I1 to I6 are stated", () => {
+test("SKILL.md: the intake is five questions asked once, in this order, and the rules I1 to I6, I10 and I11 are stated", () => {
   const skill = designText("SKILL.md");
   const intake = skill.split(/^## The intake$/m)[1]?.split(/^## /m)[0] ?? "";
   assert.ok(intake, "no The intake section");
@@ -1969,6 +1969,8 @@ test("SKILL.md: the intake is five questions asked once, in this order, and the 
   assert.match(intake, /skip the intake[^.\n]*(?:named|names)[^.\n]*designer[^.\n]*complete brief|complete brief[^.\n]*designer/i);
   assert.match(intake, /all eleven sections/i);
   assert.match(intake, /project rule[^.\n]*stops and asks|stops and asks/i);
+  assert.match(intake, /How should it feel\? And what would you hate to see\?/);
+  assert.match(intake, /under 150 words/);
 });
 
 test("RESEARCH.md states R1 to R10 and P1 to P7, the ranking line, the fetch rule, and names no other package (RES2)", () => {
