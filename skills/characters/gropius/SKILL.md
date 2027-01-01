@@ -49,7 +49,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 | the lead | the writer | a brief file with Intake and Research filled, and `DESIGN.md` |
 | the writer | the lead | only the questions left open for the owner, which the lead asks once more, in one message |
 | the lead | the designer | on a small job: the proposal, approved or marked `owner away`, and `DESIGN.md` |
-| the lead | `bayer` | when the intake is skipped: the brief, the words file and `DESIGN.md` for brand, a logo or an email |
+| the lead | `bayer` | when the intake is skipped: the brief, the words file and `DESIGN.md` for brand, a logo, an email, a poster or a diagram |
 | the lead | `breuer` | when the intake is skipped: the brief, the words file and `DESIGN.md` for an app or web screen |
 | the lead | `mies` | when the intake is skipped: the brief, the words file and `DESIGN.md` for the form or volume of a building or space, or for a plan |
 | the lead | `moholy-nagy` | when the intake is skipped: the brief, the words file and `DESIGN.md` for the shots of a film, its storyboard, or an animated title |

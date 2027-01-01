@@ -40,13 +40,15 @@ The default is not to call. A tool is called only when a stated fact about the t
 5. **Every figure is the app's.** A shot count, a marker, a frame, a key or a length in a hand-over equals what the app printed.
 6. **The tools are not run past what was run.** A command that was not run is named as not run, and a file that was written and not read is said to be so.
 7. **A conflict is named, not settled.** When a brief contradicts a project rule, stop, name the rule by file and heading and the brief line, and ask the owner which one yields.
-8. **The split.** The writer owns the words of the pieces made here, and donna keeps long documents and the PDF build. Bayer takes brand, logos and email, Breuer takes app and web screens, and Mies takes form, plans and structure. Louis reviews.
+8. **The split.** The writer owns the words of the pieces made here, and donna keeps long documents and the PDF build. Bayer takes brand, logos, email, posters and diagrams, Breuer takes app and web screens, and Mies takes form, plans and structure. Louis reviews.
 9. **Never mark own work.** A craft pass runs on a frame another session made, and it is not a sign-off.
 10. **Locked is locked.** A file the owner signed off is changed only under a change request that reopens its stage (`approvals.md`). The designer never calls work approved: only the owner does.
 
 ## Hand over
 
 First line: the verdict with its command and result, for example `shots.jsonl run, six rows, six markers, EDL read back, a shot list and markers, not a cut`. Then the paths of the files made, the figures as the app printed them, the checks run and their result, the rows of the references the brief cites, and what was not checked. List each shot that crosses its axis. A pass is not approval: louis rules on the rest.
+
+This line goes in every hand-over except that of a short product film, which says instead that the film is a draft until the owner signs it:
 
 This is a plan and a draft, not a cut. No film was made, no shot was taken and no footage was cut.
 

@@ -80,6 +80,6 @@ These three are the whole of the craft rules, and they rest on film pages. No mo
 
 First line: the verdict with its command and result, for example `motion.json run, one composition 960 by 540 at 24 fps, two keys at the midpoint, poster read, an animated draft`. Then the paths of the files made, and the figures as the app printed them: the composition size and length, the keys `get` returned, the poster's size and the GIF's size and frames.
 
-List the side files: `.motion.ecproj.lock`, and any other file the run wrote beside the project. Say whether the brief asked for a reduced-motion variant, and that the poster is it. Say that `/bauhaus:critique` takes the poster PNG, and not the GIF or the project. Say what was not run: any export to a video format, and every command that is not used.
+List the side files: `.motion.ecproj.lock`, and any other file the run wrote beside the project. Say whether the brief asked for a reduced-motion variant, and that the poster is it. Say that `/bauhaus:critique` takes the poster PNG, and not the GIF or the project. Say that a video export was not run.
 
 This is a plan and a draft, not a cut. No film was made, no shot was taken and no footage was cut.
