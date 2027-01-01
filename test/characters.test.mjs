@@ -882,6 +882,13 @@ describe("email starts as a comp (CMP1 to CMP7, CMP-B)", () => {
 
 describe("critique (C1 to C9)", () => {
   const source = job("critique");
+
+  test("the browser shot is tall enough for a whole email, as in the email job", () => {
+    const heights = [...source.matchAll(/--window-size=\d+,(\d+)/g)].map((m) => Number(m[1]));
+    assert.equal(heights.length, 2);
+    for (const h of heights) assert.ok(h >= 10000, `${h} cuts a long email`);
+    assert.match(source, /cut at the window height/);
+  });
   const has = (re, why) => assert.match(source, re, why);
   test("takes the piece's path, the brief and DESIGN.md, for html, png, pdf and figcraft pieces (C1)", () => {
     for (const re of [/\.html/, /\.png/, /\.pdf/, /\.figcraft/, /brief/, /DESIGN\.md/]) has(re);

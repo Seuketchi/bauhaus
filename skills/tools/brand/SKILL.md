@@ -11,7 +11,7 @@ Only `brand` creates a `DESIGN.md`. Every other job reads it.
 
 ## Before you start
 
-- Read the `DESIGN.md` of the project if there is one, and the project's own rules. They outrank the brief.
+- Read the project's own rules, which outrank the brief, and its `DESIGN.md` if there is one, which the brief outranks.
 - Write the brief file for the piece with the format in `design`, and cite at least three rows of `REFERENCES.md` in it, with the rule taken from each. Cite only rows marked `opened`.
 - Start from the register in `REGISTERS.md` and add what the piece's own research shows. The register is a starting point and not a template: the brief names the register used and what the identity departs from.
 - Write the token plan the `design` method asks for, and revise it against the brief before anything is built.

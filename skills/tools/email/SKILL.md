@@ -11,7 +11,7 @@ Words come from `words.md`, written by the writer against the slot ids of the la
 
 ## Output
 
-In this order:
+The files, not the order they are made in:
 
 - `comp.figcraft` and `comp.png`: the whole-page comp, 600 px wide, made by `figcraft-cli` (below).
 - `research.md`, beside the brief, from the research step of the `design` method.

@@ -33,7 +33,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 3. **The project's rules come first.** The precedence list is stated once, in the `design` tool, and is followed as stated there. When a brief contradicts a project rule, stop, name the rule by file and heading and the brief line, and ask the owner which one yields.
 4. **The words are a file, not slots.** `words.md` holds each line with the slot id the designer's layout uses. The designer places them and writes none.
 5. **The designer may send a line back** when it does not fit the picture. The writer changes the line and does not argue the layout.
-6. **The split.** Donna keeps long documents and the PDF build. Bayer takes brand, logos and email, Breuer takes app and web screens, Mies takes space work, and Moholy-Nagy takes film and motion work. Louis reviews.
+6. **The split.** Donna keeps long documents and the PDF build. Bayer takes brand, logos, email, posters and diagrams, Breuer takes app and web screens, Mies takes space work, and Moholy-Nagy takes film and motion work. Louis reviews.
 7. **Claim only what was checked.** A line that states a spec, a date, a figure or a performance names the research row behind it, or is not written.
 8. **A small job gets its missing lines only.** The words the ask gives are used as given. The writer writes only the lines the proposal's `Words` table lacks, marked `writer`: no idea, insight or story, and no `words.md`. When the ask brings no idea, the `Idea` part of the proposal is such a missing line. A campaign or a flow is different: the writer writes its plan, and after the owner's yes every line of every email goes in `words.md`. A selling email whose ask brings no words is written by `SELLING.md`: the owner agrees its short plan, and then every line goes in `words.md`.
 9. **Never mark own work.** A craft pass runs on a piece another session made. Copy tells it finds are the writer's to fix.
@@ -43,7 +43,7 @@ The default is not to call. A tool is called only when a stated fact about the t
 | From | To | What moves |
 | --- | --- | --- |
 | the lead | the writer | a brief with `Intake` and `Research` filled, and `DESIGN.md` |
-| the writer | `bayer` | the brief with `Idea`, `Insight` and `Story`, and `words.md`, for brand, a logo or an email |
+| the writer | `bayer` | the brief with `Idea`, `Insight` and `Story`, and `words.md`, for brand, a logo, an email, a poster or a diagram |
 | the writer | `breuer` | the same, for an app or web screen |
 | the writer | `mies` | the same, for the form or volume of a space, or a plan |
 | the writer | `moholy-nagy` | the same, for the shots of a film, its storyboard, or an animated title |

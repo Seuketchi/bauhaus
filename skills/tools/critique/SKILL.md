@@ -32,10 +32,12 @@ timeout 20 figcraft-cli render /project/out/piece.figcraft -o /project/out/piece
 timeout 20 pdfcraft-cli check /project/out/piece.pdf --json /project/out/check.json
 timeout 20 pdfcraft-cli audit /project/out/piece.pdf
 timeout 20 pdfcraft-cli render /project/out/piece.pdf --page 1 --dpi 72 --out /project/out/page.png
-timeout 20 google-chrome --headless=new --no-sandbox --disable-gpu --user-data-dir=/tmp/critique-chrome --screenshot=/project/out/piece.png --window-size=640,900 file:///project/out/piece.html
+timeout 20 google-chrome --headless=new --no-sandbox --disable-gpu --user-data-dir=/tmp/critique-chrome --screenshot=/project/out/piece.png --window-size=640,10000 file:///project/out/piece.html
 ```
 
-With no `google-chrome`, render the HTML with Firefox instead, after `mkdir -p /tmp/critique-firefox`: `timeout 20 firefox --headless --no-remote --profile /tmp/critique-firefox --screenshot /project/out/piece.png --window-size=640,900 file:///project/out/piece.html`.
+With no `google-chrome`, render the HTML with Firefox instead, after `mkdir -p /tmp/critique-firefox`: `timeout 20 firefox --headless --no-remote --profile /tmp/critique-firefox --screenshot /project/out/piece.png --window-size=640,10000 file:///project/out/piece.html`.
+
+The browser shot is cut at the window height, not at the end of the piece. If the bottom of the image is not blank ground, raise the height and render again.
 
 The rules for driving the command-line apps are in the `design` tool's `ARTCRAFT.md`.
 
