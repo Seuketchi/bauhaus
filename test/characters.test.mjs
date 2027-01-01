@@ -841,6 +841,15 @@ describe("email starts as a comp (CMP1 to CMP7, CMP-B)", () => {
     has(/owner sees the comp before the HTML is built/i);
     has(/gate/i);
   });
+  test("with the owner away, a known look or a sample goes on unsigned, and a client's new look waits (CMP2)", () => {
+    const away = source.match(/^- \*\*When the owner is away, it depends on the look\.\*\*[^\n]*/m)?.[0] ?? "";
+    assert.match(away, /goes on when the look is known/);
+    assert.match(away, /sample for no client/);
+    assert.match(away, /`comp not approved`/);
+    assert.match(away, /stops at the comp when a client's email has a new look/);
+    assert.match(away, /not clear which, it stops/);
+  });
+
   test("the comp's type, sizes and button are the spec for the HTML, in a 600 px container, with live text and a real button, rendered beside the comp (CMP3)", () => {
     has(/comp'?s type, sizes and button are the spec for the HTML/i);
     has(/600 px container/i);

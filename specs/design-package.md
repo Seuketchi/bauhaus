@@ -205,7 +205,7 @@ Every criterion has a check type: **[T]** an automated test in the repo, **[R]**
 **Comp-first email, in `email`.**
 
 - CMP1 [T] An email starts as a whole-page comp in FigCraft, 600 px wide, and is built as HTML with live text only after the owner has seen it.
-- CMP2 [T] The owner sees the comp before the HTML is built. This is a gate.
+- CMP2 [T] (changed 2027-01-01) The owner sees the comp before the HTML is built. This is a gate. When the owner is away, the work goes on only when the look is known or the piece is a sample, marked `comp not approved`; a client's email with a new look waits.
 - CMP3 [T] The comp's type, sizes and button are the spec for the HTML. The built HTML uses a 600 px container (it passes E2's 640 limit), live text and a real button, and its render is set beside the comp at the same width.
 - CMP4 [T] The lint (E2) and the tells check run on the HTML, never on the comp. A comp is looked at by eye, with contrast pairs checked one by one; there is no comp mode in `check.mjs`.
 - CMP5 [T] A tells run that exits 3 on a comp is reported as `not run`, never as a pass (the rule of C7).
