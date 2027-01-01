@@ -15,7 +15,7 @@ The files, not the order they are made in:
 
 - `comp.figcraft` and `comp.png`: the whole-page comp, 600 px wide, made by `figcraft-cli` (below).
 - `research.md`, beside the brief, from the research step of the `design` method.
-- `email.html`, with live text, a real link button and alt text on every image, built after the owner has seen the comp.
+- `email.html`, with live text, a real link button and alt text on every image, built after the comp.
 - The image assets as PNG files, made by `figcraft-cli` and named in the email.
 - A render of the HTML at 640 px and at 375 px wide, and a render at the comp's width to set beside it.
 - `words.md`, the writer's file, which the layout takes its words from.
@@ -24,6 +24,7 @@ The files, not the order they are made in:
 
 - **The email starts as a whole-page comp in FigCraft, 600 px wide.** It is built as HTML with live text only afterwards.
 - **The owner sees the comp before the HTML is built.** This is a gate: the HTML is not started until the owner has seen the comp.
+- **When the owner is away, it depends on the look.** The work goes on when the look is known: the owner has signed off an email for this brand before and this one keeps its look, or the piece is a sample for no client. The stage stays unsigned, and the hand-over opens with the comp and the words `comp not approved`. The work stops at the comp when a client's email has a new look, or the owner asked to see it first. When it is not clear which, it stops. Everything up to the comp is finished either way, so one yes is enough to go on.
 - **A selling email is shown twice.** First the top part alone, at both widths: the bar, the hook, the product and the offer. The rest of the page is built after the owner says yes to it, so a wrong look costs one part and not a page. Then the whole comp, at the gate above.
 - **The comp's type, sizes and button are the spec for the HTML.** The built HTML uses a 600 px container, which passes the 640 px limit of the lint, with live text and a real button, and its render is set beside the comp at the same width.
 - **The lint and the tells check run on the HTML, never on the comp.** A comp is looked at by eye, and its colour pairs are checked one by one with `check.mjs contrast` and `--min`.

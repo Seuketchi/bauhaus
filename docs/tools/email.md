@@ -35,6 +35,8 @@ Skip it for the words of the email, for a web page or an app screen.
 
 **What if the client has no brand kit?** `brand` makes one first, from the client's past pieces, and the email starts after it.
 
+**What if the owner is away when the comp is ready?** It goes on, marked `comp not approved`, when the look is known or the piece is a sample. It waits when a client's email has a new look.
+
 **When does the owner first see a selling email?** Three times before the HTML: the parts in words, from the writer; the top part of the comp; then the whole comp.
 
 ## It's working if
@@ -44,7 +46,7 @@ Skip it for the words of the email, for a web page or an app screen.
 - `check.mjs email email.html --limits LIMITS.md --words words.md` passes and prints which files it read.
 - In a set, `check.mjs email-set` passes: every email has the same locked parts.
 - Every colour pair passes `check.mjs contrast --min`: 4.5:1 for text and 3:1 for a button or other interface part.
-- The comp was shown to the owner first, and the render of the HTML sits beside it at the same width.
+- The comp was shown to the owner first, or the hand-over opens with `comp not approved`, and the render of the HTML sits beside it at the same width.
 - Both renders exist, at 640 px and at 375 px, and the email reads with images blocked.
 - The hand-over says the email was not tested in Outlook for Windows and gives the date the limits were re-read.
 - The brief for the email cites at least three rows of `REFERENCES.md`, or states a lower minimum with a reason.
